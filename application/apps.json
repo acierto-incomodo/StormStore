@@ -1677,10 +1677,10 @@
     "category": ["Utilidades", "Aplicaciones", "Verificado"],
     "icon": "../assets/apps/stormbrowserV3.png",
     "paths": [
-      "%appdata%/StormGamesStudios/Programs/StormBrowser/StormBrowser.exe"
+      "%appdata%/StormGamesStudios/Programs/StormBrowser/StormBrowser V3.exe"
     ],
     "download": "https://github.com/acierto-incomodo/StormBrowser-V3/releases/download/v1.2.1/StormBrowser-Setup.exe",
-    "uninstall": "%appdata%/StormGamesStudios/Programs/StormBrowser/Uninstall StormBrowser.exe",
+    "uninstall": "%appdata%/StormGamesStudios/Programs/StormBrowser/Uninstall StormBrowser V3.exe",
     "steam": "no",
     "wifi": "si",
     "share-compatibility": "si",
