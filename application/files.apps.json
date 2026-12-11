@@ -1239,7 +1239,7 @@
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/DDLC/game/Build",
-    "executablePath": "%appdata%/StormGamesStudios/NewGameDir/DDLC/game/Build/Build/DDLC.exe",
+    "executablePath": "%appdata%/StormGamesStudios/NewGameDir/DDLC/game/Build/Build/Doki Doki Literature Club Plus.exe",
     "checksumFile": "GameVersion.txt",
     "checksumPath": "%appdata%/StormGamesStudios/NewGameDir/DDLC/game",
     "checksumUrl": "https://github.com/acierto-incomodo/DDLCGame/releases/latest/download/GameVersion.txt",
