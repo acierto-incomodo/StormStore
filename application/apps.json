@@ -327,7 +327,7 @@
     "category": ["Juegos"],
     "icon": "../assets/apps/ddlc.png",
     "paths": [
-      "%appdata%/StormGamesStudios/NewGameDir/DDLC/Doki Doki Literature Club Plus.exe"
+      "%appdata%/StormGamesStudios/NewGameDir/DDLC/game/Build/Build/Doki Doki Literature Club Plus.exe"
     ],
     "download": "https://github.com/acierto-incomodo/DDLCGame/releases/latest/download/DDLC_Launcher_Installer.exe",
     "uninstall": "%appdata%/StormGamesStudios/NewGameDir/DDLC/unins000.exe",
