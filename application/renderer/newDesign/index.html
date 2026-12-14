@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,7 +27,7 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Segoe UI', Tahoma, Geneva, Verdana, sans-serif]
+                        sans: ['Segoe UI', Tahoma, Geneva, Verdana, sans - serif]
                     }
                 }
             }
@@ -36,6 +37,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles/global.css">
 </head>
+
 <body class="bg-[#191919] text-white h-screen overflow-hidden flex flex-col font-sans select-none">
 
     <!-- Top Windows Titlebar Simulation -->
@@ -50,7 +52,7 @@
         <!-- Search Bar -->
         <div class="flex-1 max-w-xl mx-8">
             <div class="relative flex items-center">
-                <input type="text" placeholder="Buscar aplicaciones, juegos y mucho más" 
+                <input type="text" placeholder="Buscar aplicaciones, juegos y mucho más"
                     class="w-full bg-[#2c2c2c] border border-[#3c3c3c] rounded-md py-1.5 pl-4 pr-10 text-xs text-gray-200 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-[#202020] transition-colors">
                 <i class="fa-solid fa-magnifying-glass absolute right-3 text-gray-400 text-xs"></i>
             </div>
@@ -58,42 +60,51 @@
 
         <!-- Window Controls & User Profile -->
         <div class="flex items-center space-x-3">
-            <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#333] text-gray-300 text-xs transition-colors">
+            <button
+                class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#333] text-gray-300 text-xs transition-colors">
                 <i class="fa-regular fa-user"></i>
             </button>
             <div class="flex items-center space-x-1 pl-2 border-l border-[#333] text-gray-400">
-                <button class="w-8 h-7 flex items-center justify-center hover:bg-[#333] hover:text-white"><i class="fa-solid fa-minus text-[10px]"></i></button>
-                <button class="w-8 h-7 flex items-center justify-center hover:bg-[#333] hover:text-white"><i class="fa-regular fa-square text-[10px]"></i></button>
-                <button class="w-8 h-7 flex items-center justify-center hover:bg-red-600 hover:text-white"><i class="fa-solid fa-xmark text-xs"></i></button>
+                <button class="w-8 h-7 flex items-center justify-center hover:bg-[#333] hover:text-white"><i
+                        class="fa-solid fa-minus text-[10px]"></i></button>
+                <button class="w-8 h-7 flex items-center justify-center hover:bg-[#333] hover:text-white"><i
+                        class="fa-regular fa-square text-[10px]"></i></button>
+                <button class="w-8 h-7 flex items-center justify-center hover:bg-red-600 hover:text-white"><i
+                        class="fa-solid fa-xmark text-xs"></i></button>
             </div>
         </div>
     </header>
 
     <!-- Main Workspace Layout -->
     <div class="flex flex-1 overflow-hidden">
-        
+
         <!-- Sidebar -->
-        <aside class="w-16 bg-[#1f1f1f] flex flex-col items-center py-3 shrink-0 justify-between border-r border-[#2d2d2d]">
+        <aside
+            class="w-16 bg-[#1f1f1f] flex flex-col items-center py-3 shrink-0 justify-between border-r border-[#2d2d2d]">
             <div class="flex flex-col items-center space-y-1 w-full">
                 <!-- Nav Item: Inicio -->
-                <a href="index.html" data-page-link="index" aria-current="page" class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
+                <a href="index.html" data-page-link="index" aria-current="page"
+                    class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
                     <div class="nav-indicator absolute left-0 top-3 bottom-3 w-1 bg-amber-400 rounded-r"></div>
                     <i class="fa-solid fa-house text-sm"></i>
                 </a>
                 <!-- Nav Item: Aplicaciones -->
-                <a href="aplicaciones.html" data-page-link="aplicaciones" class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
+                <a href="aplicaciones.html" data-page-link="aplicaciones"
+                    class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
                     <div class="nav-indicator absolute left-0 top-3 bottom-3 w-1 bg-amber-400 rounded-r"></div>
                     <i class="fa-solid fa-window-maximize text-sm"></i>
                     <span class="text-[9px] mt-1">Aplicaciones</span>
                 </a>
                 <!-- Nav Item: Juegos -->
-                <a href="juegos.html" data-page-link="juegos" class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
+                <a href="juegos.html" data-page-link="juegos"
+                    class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
                     <div class="nav-indicator absolute left-0 top-3 bottom-3 w-1 bg-amber-400 rounded-r"></div>
                     <i class="fa-solid fa-gamepad text-sm"></i>
                     <span class="text-[9px] mt-1">Juegos</span>
                 </a>
                 <!-- Nav Item: Temas -->
-                <a href="temas.html" data-page-link="temas" class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
+                <a href="temas.html" data-page-link="temas"
+                    class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
                     <div class="nav-indicator absolute left-0 top-3 bottom-3 w-1 bg-amber-400 rounded-r"></div>
                     <i class="fa-solid fa-paintbrush text-sm"></i>
                     <span class="text-[9px] mt-1">Temas</span>
@@ -103,13 +114,15 @@
             <!-- Bottom Sidebar Nav -->
             <div class="flex flex-col items-center space-y-1 w-full">
                 <!-- Nav Item: Novedades -->
-                <a href="novedades.html" data-page-link="novedades" class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
+                <a href="novedades.html" data-page-link="novedades"
+                    class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
                     <div class="nav-indicator absolute left-0 top-3 bottom-3 w-1 bg-amber-400 rounded-r"></div>
                     <i class="fa-solid fa-bullhorn text-sm"></i>
                     <span class="text-[9px] mt-1">Novedades</span>
                 </a>
                 <!-- Nav Item: Biblioteca -->
-                <a href="biblioteca.html" data-page-link="biblioteca" class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
+                <a href="biblioteca.html" data-page-link="biblioteca"
+                    class="nav-link group relative w-12 h-12 flex flex-col items-center justify-center rounded-lg hover:bg-[#2b2b2b] text-gray-400 hover:text-white transition-all">
                     <div class="nav-indicator absolute left-0 top-3 bottom-3 w-1 bg-amber-400 rounded-r"></div>
                     <i class="fa-solid fa-download text-sm"></i>
                     <span class="text-[9px] mt-1">Biblioteca</span>
@@ -122,22 +135,26 @@
             <div class="mb-8">
                 <p class="text-xs uppercase tracking-widest text-amber-400 mb-2">StormStore</p>
                 <h1 class="text-3xl font-semibold text-white tracking-wide">Todo lo que buscas, en un solo lugar</h1>
-                <p class="mt-2 max-w-2xl text-sm text-gray-400">Explora aplicaciones, juegos y opciones para personalizar tu experiencia.</p>
+                <p class="mt-2 max-w-2xl text-sm text-gray-400">Explora aplicaciones, juegos y opciones para
+                    personalizar tu experiencia.</p>
             </div>
             <section aria-labelledby="explorar-heading">
                 <h2 id="explorar-heading" class="text-lg font-semibold text-white mb-4">Explorar StormStore</h2>
                 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    <a href="aplicaciones.html" class="rounded-xl border border-[#333] bg-[#242424] p-5 hover:bg-[#2b2b2b] transition-colors">
+                    <a href="aplicaciones.html"
+                        class="rounded-xl border border-[#333] bg-[#242424] p-5 hover:bg-[#2b2b2b] transition-colors">
                         <i class="fa-solid fa-window-maximize text-amber-400"></i>
                         <h3 class="mt-4 font-semibold">Aplicaciones</h3>
                         <p class="mt-1 text-sm text-gray-400">Encuentra herramientas para tu día a día.</p>
                     </a>
-                    <a href="juegos.html" class="rounded-xl border border-[#333] bg-[#242424] p-5 hover:bg-[#2b2b2b] transition-colors">
+                    <a href="juegos.html"
+                        class="rounded-xl border border-[#333] bg-[#242424] p-5 hover:bg-[#2b2b2b] transition-colors">
                         <i class="fa-solid fa-gamepad text-amber-400"></i>
                         <h3 class="mt-4 font-semibold">Juegos</h3>
                         <p class="mt-1 text-sm text-gray-400">Descubre juegos para todos los gustos.</p>
                     </a>
-                    <a href="temas.html" class="rounded-xl border border-[#333] bg-[#242424] p-5 hover:bg-[#2b2b2b] transition-colors">
+                    <a href="temas.html"
+                        class="rounded-xl border border-[#333] bg-[#242424] p-5 hover:bg-[#2b2b2b] transition-colors">
                         <i class="fa-solid fa-paintbrush text-amber-400"></i>
                         <h3 class="mt-4 font-semibold">Temas</h3>
                         <p class="mt-1 text-sm text-gray-400">Dale un toque personal a tu StormStore.</p>
@@ -153,7 +170,7 @@
         document.querySelectorAll('button').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const text = btn.innerText.trim();
-                if(text === 'Buscar actualizaciones') {
+                if (text === 'Buscar actualizaciones') {
                     const originalText = btn.innerText;
                     btn.innerText = 'Buscando...';
                     setTimeout(() => {
@@ -164,4 +181,5 @@
         });
     </script>
 </body>
+
 </html>

@@ -242,11 +242,11 @@ function renderApps(category) {
 
     allApps
       .filter((a) => {
-      if (appFilter === "games" && !isGameApp(a)) return false;
-      if (appFilter === "applications" && isGameApp(a)) return false;
+        if (appFilter === "games" && !isGameApp(a)) return false;
+        if (appFilter === "applications" && isGameApp(a)) return false;
 
-      // Filtrado por categoría
-      if (!appFilter && currentCategory !== "Todas") {
+        // Filtrado por categoría
+        if (!appFilter && currentCategory !== "Todas") {
           if (Array.isArray(a.category)) {
             if (!a.category.includes(currentCategory)) return false;
           } else if (a.category !== currentCategory) return false;
@@ -399,14 +399,14 @@ function createAppCard(app, index) {
   const actions = document.createElement("div");
   actions.className = "card-actions";
 
-    if (app.installing) {
-      const loadingBtn = document.createElement("button");
-      loadingBtn.className = "md-btn md-btn-filled";
-      loadingBtn.style.width = "100%";
-      loadingBtn.disabled = true;
-      loadingBtn.innerHTML = `<span class="button-loading"><img src="${assetUrl("icons/loading-new.svg")}"> Instalando...</span>`;
-      actions.appendChild(loadingBtn);
-    } else if (app.installed) {
+  if (app.installing) {
+    const loadingBtn = document.createElement("button");
+    loadingBtn.className = "md-btn md-btn-filled";
+    loadingBtn.style.width = "100%";
+    loadingBtn.disabled = true;
+    loadingBtn.innerHTML = `<span class="button-loading"><img src="${assetUrl("icons/loading-new.svg")}"> Instalando...</span>`;
+    actions.appendChild(loadingBtn);
+  } else if (app.installed) {
     const isUninstalling = uninstallingApps.has(app.id);
     const hasUninstaller = app.uninstall && app.uninstallExists;
     const isGame = isGameApp(app);
@@ -445,9 +445,9 @@ function createAppCard(app, index) {
         playSound("others.mp3");
         window.api.openAppLocation(
           app.fileApp?.executablePath ||
-            app.installPath ||
-            app.executablePath ||
-            app.paths[0],
+          app.installPath ||
+          app.executablePath ||
+          app.paths[0],
         );
         showToast("Abriendo ubicación...");
       };

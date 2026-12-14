@@ -136,7 +136,7 @@ body {
   /* 🔹 importante: estado base estable */
   transform: scale(1);
 
-  transition: 
+  transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
     filter 0.2s ease;
@@ -183,14 +183,15 @@ main.dashboard-layout {
   padding: 0 0 0 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
-  -webkit-app-region: drag; /* Permite arrastrar desde la cabecera */
+  -webkit-app-region: drag;
+  /* Permite arrastrar desde la cabecera */
   height: 60px;
   position: relative;
   border-bottom-left-radius: 10px;
 }
 
 /* Los elementos interactivos dentro del header no deben arrastrar la ventana */
-.main-header > * {
+.main-header>* {
   -webkit-app-region: no-drag;
 }
 
@@ -206,11 +207,13 @@ main.dashboard-layout {
   transform: translate(-50%, -50%) scale(1);
   margin: 0;
 
-  transition: transform 0.3s ease; /* animación suave */
+  transition: transform 0.3s ease;
+  /* animación suave */
 }
 
 .search-wrapper:hover {
-  transform: translate(-50%, -50%) scale(1.1); /* se expande */
+  transform: translate(-50%, -50%) scale(1.1);
+  /* se expande */
 }
 
 #search {
@@ -275,6 +278,7 @@ main.dashboard-layout {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -366,10 +370,12 @@ main.dashboard-layout {
   background: rgba(0, 0, 0, 0.7);
   border-radius: 50px;
   height: 32px;
-  width: 32px; /* Starts as a circle */
+  width: 32px;
+  /* Starts as a circle */
   display: flex;
   align-items: center;
-  justify-content: flex-start; /* Align icon to the left */
+  justify-content: flex-start;
+  /* Align icon to the left */
   padding: 4px;
   overflow: hidden;
   transition: width 0.3s ease;
@@ -395,12 +401,14 @@ main.dashboard-layout {
 }
 
 .req-badge:hover {
-  width: auto; /* Expand to content width */
+  width: auto;
+  /* Expand to content width */
 }
 
 .req-badge:hover span {
   opacity: 1;
-  transition-delay: 0.1s; /* Espera a que el contenedor empiece a expandirse */
+  transition-delay: 0.1s;
+  /* Espera a que el contenedor empiece a expandirse */
 }
 
 /* Badge de Sin Wifi */
@@ -422,21 +430,20 @@ main.dashboard-layout {
 }
 
 /* Si el icono de WiFi está justo después del de Steam, lo empuja hacia abajo */
-.req-badge + .req-badge {
+.req-badge+.req-badge {
   top: 44px;
 }
 
-.req-badge + .req-badge + .req-badge {
+.req-badge+.req-badge+.req-badge {
   top: 80px;
 }
 
-.req-badge + .req-badge + .req-badge + .req-badge {
+.req-badge+.req-badge+.req-badge+.req-badge {
   top: 116px;
 }
 
 .virus-req-badge img {
-  filter: invert(34%) sepia(85%) saturate(2443%) hue-rotate(334deg)
-    brightness(91%) contrast(101%);
+  filter: invert(34%) sepia(85%) saturate(2443%) hue-rotate(334deg) brightness(91%) contrast(101%);
 }
 
 /* Badge de Info para hacer clic */
@@ -507,9 +514,12 @@ body.offline .requires-wifi button {
   display: flex;
   gap: 8px;
   margin-top: auto;
-  justify-content: center; /* Centra el contenido verticalmente */
-  flex-direction: column; /* Apila los botones verticalmente */
-  min-height: 84px; /* Reserva espacio para hasta 2 filas de botones */
+  justify-content: center;
+  /* Centra el contenido verticalmente */
+  flex-direction: column;
+  /* Apila los botones verticalmente */
+  min-height: 84px;
+  /* Reserva espacio para hasta 2 filas de botones */
 }
 
 /* --- BOTONES MATERIAL DESIGN 3 --- */
@@ -677,7 +687,8 @@ body.offline .requires-wifi button {
 .sidebar-footer .footer-icons button img {
   width: 20px;
   height: 20px;
-  filter: invert(0.8); /* Hacer iconos gris claro */
+  filter: invert(0.8);
+  /* Hacer iconos gris claro */
   transition: filter 0.2s;
 }
 
@@ -792,7 +803,8 @@ body.offline .requires-wifi button {
 }
 
 .sidebar-filter-item input {
-  display: none; /* Checkbox oculto, usamos el estilo del contenedor */
+  display: none;
+  /* Checkbox oculto, usamos el estilo del contenedor */
 }
 
 .sidebar-filter-item label {
@@ -1011,7 +1023,8 @@ body.offline .requires-wifi button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(253, 216, 53, 0.5); /* Amarillo semitransparente */
+  background: rgba(253, 216, 53, 0.5);
+  /* Amarillo semitransparente */
   /* Color de la parte móvil */
   border-radius: 5px;
   /* Bordes redondeados */
@@ -1118,10 +1131,13 @@ body.offline .requires-wifi button {
 .window-controls {
   display: flex;
   height: 40px;
-  -webkit-app-region: no-drag; /* Los botones no deben arrastrar la ventana */
-  margin-left: auto; /* Empuja los controles a la derecha */
+  -webkit-app-region: no-drag;
+  /* Los botones no deben arrastrar la ventana */
+  margin-left: auto;
+  /* Empuja los controles a la derecha */
   align-self: flex-start;
-  padding-right: 16px; /* Espacio antes de los controles nativos */
+  padding-right: 16px;
+  /* Espacio antes de los controles nativos */
 }
 
 .control-btn {
@@ -1565,12 +1581,10 @@ body.offline .requires-wifi button {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent);
   animation: skeleton-shimmer 1.5s infinite;
 }
 

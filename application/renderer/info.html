@@ -1,302 +1,242 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Información - StormStore</title>
-    <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/png" href="../assets/app.png" />
-  </head>
 
-  <body>
-    <aside class="sidebar">
-      <div class="sidebar-top">
-        <div class="brand-container">
-          <h2>StormStore</h2>
-          <p class="version" id="app-version"></p>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Información - StormStore</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/app.png" />
+</head>
 
-        <button id="back-to-apps" class="back-button">
-          ← Volver a aplicaciones
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-container">
+        <h2>StormStore</h2>
+        <p class="version" id="app-version"></p>
+      </div>
+
+      <button id="back-to-apps" class="back-button">
+        ← Volver a aplicaciones
+      </button>
+
+      <ul id="categories"></ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <p class="studio">StormGamesStudios</p>
+
+      <div class="footer-icons">
+        <button id="open-updates">
+          <img src="../assets/icons/update.svg" alt="Actualizaciones" />
         </button>
-
-        <ul id="categories"></ul>
+        <button id="open-program-updates" onclick="window.location.href='program-updates.html'" title="Descargas">
+          <img src="../assets/icons/download.svg" alt="Descargas" />
+        </button>
+        <button id="open-licenses">
+          <img src="../assets/icons/license.svg" alt="Licencias" />
+        </button>
+        <button id="open-info">
+          <img src="../assets/icons/info.svg" alt="Información" />
+        </button>
+        <button id="open-support" type="button" onclick="window.location.href='soporte/soporte.html'">
+          <img src="../assets/icons/letter-svgrepo-com.svg" alt="Soporte" />
+        </button>
+        <button id="open-news" type="button" onclick="window.location.href='./novedades/novedades.html'">
+          <img src="../assets/icons/notebook-minimalistic-svgrepo-com.svg" alt="Novedades" />
+        </button>
       </div>
+    </div>
+  </aside>
 
-      <div class="sidebar-footer">
-        <p class="studio">StormGamesStudios</p>
-
-        <div class="footer-icons">
-          <button id="open-updates">
-            <img src="../assets/icons/update.svg" alt="Actualizaciones" />
-          </button>
-          <button id="open-program-updates" onclick="window.location.href='program-updates.html'" title="Descargas">
-            <img src="../assets/icons/download.svg" alt="Descargas" />
-          </button>
-          <button id="open-licenses">
-            <img src="../assets/icons/license.svg" alt="Licencias" />
-          </button>
-          <button id="open-info">
-            <img src="../assets/icons/info.svg" alt="Información" />
-          </button>
-          <button
-            id="open-support"
-            type="button"
-            onclick="window.location.href='soporte/soporte.html'"
-          >
-            <img src="../assets/icons/letter-svgrepo-com.svg" alt="Soporte" />
-          </button>
-          <button id="open-news" type="button" onclick="window.location.href='./novedades/novedades.html'">
-            <img src="../assets/icons/notebook-minimalistic-svgrepo-com.svg" alt="Novedades" />
-          </button>
-        </div>
+  <main class="dashboard-layout">
+    <div class="main-header">
+      <h1>Información</h1>
+      <div class="window-controls">
+        <button class="control-btn" id="open-big-picture" title="StormVortex">
+          <img src="../assets/icons/stormvortex.svg" alt="StormVortex" style="width: 20px; height: 20px" />
+        </button>
+        <button class="control-btn" id="open-settings-header" title="Ajustes">
+          <img src="../assets/icons/settings.svg" alt="Ajustes" style="width: 20px; height: 20px" />
+        </button>
+        <button class="control-btn" id="min-btn">─</button>
+        <button class="control-btn" id="max-btn">◻</button>
+        <button class="control-btn close" id="close-btn">✕</button>
       </div>
-    </aside>
+    </div>
 
-    <main class="dashboard-layout">
-      <div class="main-header">
-        <h1>Información</h1>
-        <div class="window-controls">
-          <button class="control-btn" id="open-big-picture" title="StormVortex">
-            <img
-              src="../assets/icons/stormvortex.svg"
-              alt="StormVortex"
-              style="width: 20px; height: 20px"
-            />
-          </button>
-          <button class="control-btn" id="open-settings-header" title="Ajustes">
-            <img
-              src="../assets/icons/settings.svg"
-              alt="Ajustes"
-              style="width: 20px; height: 20px"
-            />
-          </button>
-          <button class="control-btn" id="min-btn">─</button>
-          <button class="control-btn" id="max-btn">◻</button>
-          <button class="control-btn close" id="close-btn">✕</button>
-        </div>
-      </div>
-
-      <div class="updates-container">
-        <div
-          class="update-section animate-enter"
-          style="animation-delay: 0.1s; text-align: center"
-        >
-          <img
-            src="../assets/app.png"
-            alt="StormStore Logo"
-            style="width: 120px; height: 120px; margin-bottom: 10px"
-          />
-          <h2
-            style="
+    <div class="updates-container">
+      <div class="update-section animate-enter" style="animation-delay: 0.1s; text-align: center">
+        <img src="../assets/app.png" alt="StormStore Logo" style="width: 120px; height: 120px; margin-bottom: 10px" />
+        <h2 style="
               margin: 0;
               font-size: 28px;
               color: var(--md-sys-color-primary);
-            "
-          >
-            StormStore
-          </h2>
-          <p
-            class="version"
-            id="info-version"
-            style="font-size: 16px; margin-top: 5px"
-          >
-            Cargando versión...
-          </p>
-          <p
-            style="
+            ">
+          StormStore
+        </h2>
+        <p class="version" id="info-version" style="font-size: 16px; margin-top: 5px">
+          Cargando versión...
+        </p>
+        <p style="
               color: var(--md-sys-color-on-surface-variant);
               max-width: 600px;
               margin: 20px auto;
-            "
-          >
-            Tienda de aplicaciones y lanzador de juegos oficial de
-            StormGamesStudios. Descarga, actualiza y gestiona tus juegos y
-            herramientas favoritas desde un solo lugar.
-          </p>
+            ">
+          Tienda de aplicaciones y lanzador de juegos oficial de
+          StormGamesStudios. Descarga, actualiza y gestiona tus juegos y
+          herramientas favoritas desde un solo lugar.
+        </p>
 
-          <div
-            style="
+        <div style="
               display: flex;
               justify-content: center;
               gap: 16px;
               margin-top: 24px;
-            "
-          >
-            <button
-              class="md-btn md-btn-filled"
-              onclick="window.open('https://stormgamesstudios.vercel.app/')"
-            >
-              Visitar Sitio Web
-            </button>
-            <button
-              class="md-btn md-btn-tonal"
-              onclick="
+            ">
+          <button class="md-btn md-btn-filled" onclick="window.open('https://stormgamesstudios.vercel.app/')">
+            Visitar Sitio Web
+          </button>
+          <button class="md-btn md-btn-tonal" onclick="
                 window.open('https://github.com/acierto-incomodo/StormStore')
-              "
-            >
-              Repositorio GitHub
-            </button>
-          </div>
-        </div>
-
-        <div class="update-section animate-enter" style="animation-delay: 0.2s">
-          <h2>Desarrolladores</h2>
-          <p>
-            Aplicación desarrollada y mantenida por
-            <strong>StormGamesStudios</strong>.
-          </p>
-          <p>Líder de proyecto: <strong>Acierto Incomodo</strong></p>
-        </div>
-
-        <div class="update-section animate-enter" style="animation-delay: 0.3s">
-          <h2>Enlaces de interés</h2>
-          <div style="display: flex; flex-direction: column; gap: 10px">
-            <button
-              id="btn-licenses"
-              class="md-btn md-btn-tonal"
-              style="justify-content: flex-start"
-            >
-              <img
-                src="../assets/icons/license.svg"
-                width="20"
-                height="20"
-                style="filter: invert(1); margin-right: 10px"
-              />
-              Ver Licencias de Terceros
-            </button>
-            <button
-              id="btn-updates"
-              class="md-btn md-btn-tonal"
-              style="justify-content: flex-start"
-            >
-              <img
-                src="../assets/icons/update.svg"
-                width="20"
-                height="20"
-                style="filter: invert(1); margin-right: 10px"
-              />
-              Buscar Actualizaciones
-            </button>
-            <button
-              id="btn-controller-tutorial"
-              class="md-btn md-btn-tonal"
-              style="justify-content: flex-start"
-              title="Ver los controles para el modo StormVortex"
-            >
-              <img
-                src="../assets/icons/controller.svg"
-                width="20"
-                height="20"
-                style="filter: invert(1); margin-right: 10px"
-              />
-              Ayuda del Mando
-            </button>
-          </div>
+              ">
+            Repositorio GitHub
+          </button>
         </div>
       </div>
-    </main>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", async () => {
-        // Cargar versión
-        const version = await window.api.getAppVersion();
-        document.getElementById("app-version").textContent = `v${version}`;
-        document.getElementById("info-version").textContent =
-          `Versión ${version}`;
+      <div class="update-section animate-enter" style="animation-delay: 0.2s">
+        <h2>Desarrolladores</h2>
+        <p>
+          Aplicación desarrollada y mantenida por
+          <strong>StormGamesStudios</strong>.
+        </p>
+        <p>Líder de proyecto: <strong>Acierto Incomodo</strong></p>
+      </div>
 
-        window.api.setDiscordActivity({
-          details: "Viendo Información",
-          state: "Sistema",
+      <div class="update-section animate-enter" style="animation-delay: 0.3s">
+        <h2>Enlaces de interés</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <button id="btn-licenses" class="md-btn md-btn-tonal" style="justify-content: flex-start">
+            <img src="../assets/icons/license.svg" width="20" height="20"
+              style="filter: invert(1); margin-right: 10px" />
+            Ver Licencias de Terceros
+          </button>
+          <button id="btn-updates" class="md-btn md-btn-tonal" style="justify-content: flex-start">
+            <img src="../assets/icons/update.svg" width="20" height="20"
+              style="filter: invert(1); margin-right: 10px" />
+            Buscar Actualizaciones
+          </button>
+          <button id="btn-controller-tutorial" class="md-btn md-btn-tonal" style="justify-content: flex-start"
+            title="Ver los controles para el modo StormVortex">
+            <img src="../assets/icons/controller.svg" width="20" height="20"
+              style="filter: invert(1); margin-right: 10px" />
+            Ayuda del Mando
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Cargar versión
+      const version = await window.api.getAppVersion();
+      document.getElementById("app-version").textContent = `v${version}`;
+      document.getElementById("info-version").textContent =
+        `Versión ${version}`;
+
+      window.api.setDiscordActivity({
+        details: "Viendo Información",
+        state: "Sistema",
+      });
+
+      document.getElementById("open-info")?.classList.add("active");
+
+      // Navegación
+      document
+        .getElementById("back-to-apps")
+        .addEventListener(
+          "click",
+          () => (window.location.href = "index.html"),
+        );
+      document
+        .getElementById("btn-licenses")
+        .addEventListener(
+          "click",
+          () => (window.location.href = "licencias.html"),
+        );
+      document
+        .getElementById("btn-updates")
+        .addEventListener(
+          "click",
+          () => (window.location.href = "updates.html"),
+        );
+      document
+        .getElementById("btn-controller-tutorial")
+        .addEventListener(
+          "click",
+          () => (window.location.href = "controller-tutorial.html"),
+        );
+
+      // Footer links
+      document
+        .querySelectorAll(".footer-icons button[data-link]")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const url = btn.getAttribute("data-link");
+            window.open(url);
+          });
+        });
+      document
+        .getElementById("open-updates")
+        ?.addEventListener(
+          "click",
+          () => (window.location.href = "updates.html"),
+        );
+      document
+        .getElementById("open-licenses")
+        ?.addEventListener(
+          "click",
+          () => (window.location.href = "licencias.html"),
+        );
+      document
+        .getElementById("open-big-picture")
+        ?.addEventListener("click", () => window.api.openBigPicture());
+      document
+        .getElementById("open-info")
+        ?.addEventListener(
+          "click",
+          () => (window.location.href = "info.html"),
+        );
+      document
+        .getElementById("open-settings-header")
+        ?.addEventListener("click", () => {
+          window.location.href = "settings.html";
         });
 
-        document.getElementById("open-info")?.classList.add("active");
+      // Controles de ventana
+      document
+        .getElementById("min-btn")
+        ?.addEventListener("click", () => window.api.minimizeWindow());
+      document
+        .getElementById("close-btn")
+        ?.addEventListener("click", () => window.api.closeWindow());
 
-        // Navegación
-        document
-          .getElementById("back-to-apps")
-          .addEventListener(
-            "click",
-            () => (window.location.href = "index.html"),
-          );
-        document
-          .getElementById("btn-licenses")
-          .addEventListener(
-            "click",
-            () => (window.location.href = "licencias.html"),
-          );
-        document
-          .getElementById("btn-updates")
-          .addEventListener(
-            "click",
-            () => (window.location.href = "updates.html"),
-          );
-        document
-          .getElementById("btn-controller-tutorial")
-          .addEventListener(
-            "click",
-            () => (window.location.href = "controller-tutorial.html"),
-          );
+      const maxBtn = document.getElementById("max-btn");
+      if (maxBtn) {
+        maxBtn.addEventListener("click", () => window.api.maximizeWindow());
+        window.api.isMaximized().then((isMax) => {
+          if (isMax) maxBtn.textContent = "❐";
+        });
+        window.api.onWindowMaximized(() => (maxBtn.textContent = "❐"));
+        window.api.onWindowRestored(() => (maxBtn.textContent = "◻"));
+      }
+    });
+  </script>
+  <script src="gamepad-global.js"></script>
+</body>
 
-        // Footer links
-        document
-          .querySelectorAll(".footer-icons button[data-link]")
-          .forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const url = btn.getAttribute("data-link");
-              window.open(url);
-            });
-          });
-        document
-          .getElementById("open-updates")
-          ?.addEventListener(
-            "click",
-            () => (window.location.href = "updates.html"),
-          );
-        document
-          .getElementById("open-licenses")
-          ?.addEventListener(
-            "click",
-            () => (window.location.href = "licencias.html"),
-          );
-        document
-          .getElementById("open-big-picture")
-          ?.addEventListener("click", () => window.api.openBigPicture());
-        document
-          .getElementById("open-info")
-          ?.addEventListener(
-            "click",
-            () => (window.location.href = "info.html"),
-          );
-        document
-          .getElementById("open-settings-header")
-          ?.addEventListener("click", () => {
-            window.location.href = "settings.html";
-          });
-
-        // Controles de ventana
-        document
-          .getElementById("min-btn")
-          ?.addEventListener("click", () => window.api.minimizeWindow());
-        document
-          .getElementById("close-btn")
-          ?.addEventListener("click", () => window.api.closeWindow());
-
-        const maxBtn = document.getElementById("max-btn");
-        if (maxBtn) {
-          maxBtn.addEventListener("click", () => window.api.maximizeWindow());
-          window.api.isMaximized().then((isMax) => {
-            if (isMax) maxBtn.textContent = "❐";
-          });
-          window.api.onWindowMaximized(() => (maxBtn.textContent = "❐"));
-          window.api.onWindowRestored(() => (maxBtn.textContent = "◻"));
-        }
-      });
-    </script>
-    <script src="gamepad-global.js"></script>
-  </body>
 </html>

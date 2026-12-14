@@ -5,7 +5,6 @@ const {
   shell,
   session,
   nativeTheme,
-  dialog,
   protocol,
   net,
   Tray,
@@ -30,6 +29,9 @@ let FILES_APPS_JSON_CACHE;
 const installQueue = [];
 let isProcessingInstallQueue = false;
 let activeInstallId = null;
+let activeInstallOperation = null;
+let activeInstallProgress = null;
+let remoteDataSyncCount = 0;
 
 const ICON_SIZES = [
   // "256x256",
@@ -55,11 +57,13 @@ const DEFAULT_SETTINGS = Object.freeze({
   has_completed_first_launch: false,
   show_tray: false,
   debug_mode: false,
+  last_seen_news_version: "",
 });
 
 // Flags de compilación: cambiar aquí antes de generar el ejecutable.
 const ENABLE_SETTINGS_PAGE = true;
 const ENABLE_FIRST_LAUNCH_PAGE = false;
+const ENABLE_RELEASE_NOTES = true;
 
 function shouldShowErrorPage(targetUrl = "") {
   try {
@@ -102,8 +106,74 @@ const REMOTE_ICONS_BASE =
 
 // Variables globales
 let mainWindow;
+let releaseNotesWindow = null;
 let updateInfo = null;
 let tray = null;
+let releaseNotesCheckInProgress = false;
+let releaseNotesShownThisSession = false;
+let currentReleaseNotes = null;
+let startupSplashWindow = null;
+let startupUpdateCheckPending = false;
+
+function showStartupUpdateSplash() {
+  if (!mainWindow || mainWindow.isDestroyed() || startupSplashWindow) return;
+
+  const splash = new BrowserWindow({
+    width: 440,
+    height: 260,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    frame: false,
+    transparent: true,
+    backgroundColor: "#00000000",
+    alwaysOnTop: true,
+    center: true,
+    show: false,
+    skipTaskbar: true,
+    icon: path.join(__dirname, "assets/app.ico"),
+    webPreferences: {
+      contextIsolation: true,
+    },
+  });
+  startupSplashWindow = splash;
+
+  const finish = () => {
+    if (!splash.isDestroyed()) splash.close();
+    if (startupSplashWindow === splash) startupSplashWindow = null;
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (!mainWindow.isVisible()) mainWindow.show();
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.focus();
+  };
+
+  splash.once("ready-to-show", () => {
+    if (!splash.isDestroyed()) {
+      splash.show();
+      setTimeout(finish, 650);
+    }
+  });
+  splash.on("closed", () => {
+    if (startupSplashWindow === splash) startupSplashWindow = null;
+  });
+  splash
+    .loadFile(path.join(__dirname, "renderer/splash.html"))
+    .catch((err) => {
+      console.error("No se pudo cargar la pantalla de inicio:", err);
+      finish();
+    });
+}
+
+function updateRemoteSyncProgress() {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (remoteDataSyncCount > 0) {
+      mainWindow.setProgressBar(0, { mode: "indeterminate" });
+    } else {
+      mainWindow.setProgressBar(-1);
+    }
+  }
+}
 
 // =====================================
 // GESTIÓN DE AJUSTES
@@ -177,6 +247,164 @@ function saveSettings(newSettings) {
     console.error("Error guardando ajustes:", err);
     return null;
   }
+}
+
+function fetchReleaseNotes(version) {
+  return new Promise((resolve, reject) => {
+    const request = https.get(
+      `https://api.github.com/repos/acierto-incomodo/StormStore/releases/tags/v${encodeURIComponent(version)}`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "StormStore-App",
+        },
+      },
+      (response) => {
+        let body = "";
+        response.setEncoding("utf8");
+        response.on("data", (chunk) => {
+          body += chunk;
+          if (body.length > 1024 * 1024) {
+            request.destroy(new Error("Las notas de versión son demasiado grandes."));
+          }
+        });
+        response.on("end", () => {
+          if (response.statusCode !== 200) {
+            reject(
+              new Error(
+                `GitHub respondió con estado ${response.statusCode} al buscar las novedades de v${version}.`,
+              ),
+            );
+            return;
+          }
+
+          try {
+            const release = JSON.parse(body);
+            if (release.tag_name !== `v${version}`) {
+              reject(new Error(`GitHub no devolvió el release esperado v${version}.`));
+              return;
+            }
+            resolve(release);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      },
+    );
+
+    request.setTimeout(10000, () => {
+      request.destroy(new Error("Tiempo de espera agotado al cargar las novedades."));
+    });
+    request.on("error", reject);
+  });
+}
+
+async function showReleaseNotesIfNeeded(force = false) {
+  if (
+    !ENABLE_RELEASE_NOTES ||
+    releaseNotesCheckInProgress ||
+    (releaseNotesShownThisSession && !force) ||
+    !mainWindow ||
+    mainWindow.isDestroyed() ||
+    !mainWindow.isVisible()
+  ) {
+    return;
+  }
+
+  const version = app.getVersion();
+  if (!force && loadSettings().last_seen_news_version === version) return;
+
+  releaseNotesCheckInProgress = true;
+  try {
+    const release = await fetchReleaseNotes(version);
+    if (!mainWindow || mainWindow.isDestroyed() || !mainWindow.isVisible()) return;
+
+    await showReleaseNotesWindow(release);
+
+    const savedSettings = saveSettings({ last_seen_news_version: version });
+    if (!savedSettings) {
+      throw new Error("No se pudo guardar la versión de las novedades mostradas.");
+    }
+    releaseNotesShownThisSession = true;
+  } catch (err) {
+    console.warn("No se pudieron mostrar las novedades de StormStore:", err.message);
+  } finally {
+    releaseNotesCheckInProgress = false;
+  }
+}
+
+function hasNovedadesFlag(args) {
+  return args.some((arg) => arg.toLowerCase() === "--novedades");
+}
+
+function showReleaseNotesWindow(release) {
+  if (releaseNotesWindow && !releaseNotesWindow.isDestroyed()) {
+    releaseNotesWindow.focus();
+    return Promise.resolve();
+  }
+
+  currentReleaseNotes = {
+    name: release.name || `StormStore ${release.tag_name}`,
+    tagName: release.tag_name,
+    body: release.body?.trim() || "No hay detalles para esta versión.",
+  };
+
+  return new Promise((resolve, reject) => {
+    const newsWindow = new BrowserWindow({
+      width: 720,
+      height: 620,
+      minWidth: 420,
+      minHeight: 320,
+      parent: mainWindow,
+      modal: true,
+      show: false,
+      frame: false,
+      resizable: true,
+      minimizable: false,
+      maximizable: false,
+      backgroundColor: "#121212",
+      autoHideMenuBar: true,
+      webPreferences: {
+        preload: path.join(__dirname, "preload.js"),
+        contextIsolation: true,
+      },
+    });
+
+    releaseNotesWindow = newsWindow;
+    let loadFailed = false;
+    newsWindow.once("ready-to-show", () => {
+      if (!newsWindow.isDestroyed()) newsWindow.show();
+    });
+    newsWindow.webContents.once(
+      "did-fail-load",
+      (event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+        if (!isMainFrame) return;
+        loadFailed = true;
+        reject(
+          new Error(
+            `No se pudo abrir la ventana de novedades: ${errorDescription} (${errorCode}).`,
+          ),
+        );
+        if (!newsWindow.isDestroyed()) newsWindow.destroy();
+      },
+    );
+    newsWindow.once("closed", () => {
+      if (releaseNotesWindow === newsWindow) {
+        releaseNotesWindow = null;
+        currentReleaseNotes = null;
+      }
+      if (!loadFailed) resolve();
+    });
+    newsWindow
+      .loadFile(
+        path.join(__dirname, "renderer/novedades/window/novedades-window.html"),
+      )
+      .catch((err) => {
+        loadFailed = true;
+        reject(err);
+        if (!newsWindow.isDestroyed()) newsWindow.destroy();
+      });
+  });
 }
 
 function createTray() {
@@ -327,7 +555,6 @@ protocol.registerSchemesAsPrivileged([
 // =====================================
 autoUpdater.autoDownload = loadSettings().auto_updates;
 autoUpdater.allowDowngrade = true;
-autoUpdater.checkForUpdates();
 
 autoUpdater.on("checking-for-update", () => {
   if (mainWindow) {
@@ -336,16 +563,19 @@ autoUpdater.on("checking-for-update", () => {
 });
 
 autoUpdater.on("update-available", (info) => {
+  const isStartupUpdate = startupUpdateCheckPending;
+  startupUpdateCheckPending = false;
   updateInfo = info;
+  if (isStartupUpdate) showStartupUpdateSplash();
   if (mainWindow) {
     mainWindow.setProgressBar(-1);
-    if (!mainWindow.isVisible()) {
+    if (!isStartupUpdate && !mainWindow.isVisible()) {
       mainWindow.show();
     }
-    if (mainWindow.isMinimized()) {
+    if (!isStartupUpdate && mainWindow.isMinimized()) {
       mainWindow.restore();
     }
-    mainWindow.focus();
+    if (!isStartupUpdate) mainWindow.focus();
     // Forzar la redirección a la página de actualizaciones
     mainWindow.loadFile(path.join(__dirname, "renderer/updates.html"));
     // Una vez que la página se carga, le enviamos la información de la actualización
@@ -357,6 +587,7 @@ autoUpdater.on("update-available", (info) => {
 });
 
 autoUpdater.on("update-not-available", () => {
+  startupUpdateCheckPending = false;
   if (mainWindow) {
     mainWindow.setProgressBar(-1);
     mainWindow.webContents.send("update-not-available");
@@ -382,6 +613,7 @@ autoUpdater.on("update-downloaded", () => {
 
 autoUpdater.on("error", (err) => {
   console.error("Error en autoUpdater:", err);
+  startupUpdateCheckPending = false;
   if (mainWindow) {
     mainWindow.setProgressBar(1, { mode: "error" });
     mainWindow.flashFrame(true);
@@ -426,6 +658,7 @@ function createWindow() {
   });
 
   mainWindow = win;
+  updateRemoteSyncProgress();
 
   win.webContents.on("will-navigate", (event, navigationUrl) => {
     if (shouldShowErrorPage(navigationUrl)) {
@@ -451,10 +684,15 @@ function createWindow() {
   const startInBigPicture = process.argv.some((arg) =>
     vortexFlags.includes(arg),
   );
+  const openNewsOnStart =
+    ENABLE_RELEASE_NOTES &&
+    !startInBigPicture &&
+    hasNovedadesFlag(process.argv);
   const updatePending = !!updateInfo;
   const isSilentStart =
     (settings.start_minimized || process.argv.includes("--start-minimized")) &&
     !startInBigPicture &&
+    !openNewsOnStart &&
     !updatePending;
 
   const firstLaunch = settings.has_completed_first_launch === false;
@@ -477,7 +715,6 @@ function createWindow() {
   win.loadFile(path.join(__dirname, targetFile));
 
   const startMaximized = settings.start_maximized !== false;
-
   win.once("ready-to-show", () => {
     if (startInBigPicture) {
       win.setFullScreen(true);
@@ -493,6 +730,7 @@ function createWindow() {
       win.show();
     }
   });
+  win.on("show", () => showReleaseNotesIfNeeded(openNewsOnStart));
 
   if (updatePending) {
     win.webContents.once("did-finish-load", () => {
@@ -780,6 +1018,9 @@ function resolveUrlPath(downloadUrl, fileName) {
 }
 
 function sendInstallProgress(progress) {
+  if (progress?.id === activeInstallId) {
+    activeInstallProgress = progress;
+  }
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send("install-progress", progress);
   }
@@ -800,6 +1041,8 @@ async function processInstallQueue() {
     const appItem = job.appData || getCachedApp(job.id);
     const id = job.id || appItem?.id;
     activeInstallId = id;
+    activeInstallOperation = job.operation || "install";
+    activeInstallProgress = null;
 
     try {
       if (
@@ -833,6 +1076,8 @@ async function processInstallQueue() {
   }
 
   activeInstallId = null;
+  activeInstallOperation = null;
+  activeInstallProgress = null;
   isProcessingInstallQueue = false;
 }
 
@@ -1414,17 +1659,19 @@ async function syncFilesAppsData() {
 }
 
 async function syncRemoteData() {
-  if (!fs.existsSync(ICONS_CACHE_DIR)) {
-    fs.mkdirSync(ICONS_CACHE_DIR, { recursive: true });
-  }
-
-  // Asegurar que existan las subcarpetas para cada tamaño
-  ICON_SIZES.forEach((size) => {
-    const dir = path.join(ICONS_CACHE_DIR, size);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  });
-
+  remoteDataSyncCount += 1;
+  updateRemoteSyncProgress();
   try {
+    if (!fs.existsSync(ICONS_CACHE_DIR)) {
+      fs.mkdirSync(ICONS_CACHE_DIR, { recursive: true });
+    }
+
+    // Asegurar que existan las subcarpetas para cada tamaño
+    ICON_SIZES.forEach((size) => {
+      const dir = path.join(ICONS_CACHE_DIR, size);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    });
+
     const data = await new Promise((resolve, reject) => {
       const req = https.get(REMOTE_APPS_URL, (res) => {
         if (res.statusCode !== 200)
@@ -1491,6 +1738,9 @@ async function syncRemoteData() {
     if (fs.existsSync(APPS_JSON_CACHE)) {
       appsData = JSON.parse(fs.readFileSync(APPS_JSON_CACHE, "utf8"));
     }
+  } finally {
+    remoteDataSyncCount -= 1;
+    updateRemoteSyncProgress();
   }
 }
 
@@ -1896,6 +2146,12 @@ ipcMain.handle("enqueue-install", async (_, appData) => {
   if (!appData?.id) throw new Error("Programa no válido");
 
   const appItem = getCachedApp(appData.id) || appData;
+  const isInstalled =
+    typeof appData.installed === "boolean"
+      ? appData.installed
+      : (appItem.paths || []).some((appPath) => findExecutable(appPath) !== null);
+  const operation =
+    appData.operation || (isInstalled ? "update" : "install");
   const alreadyActive = activeInstallId === appData.id;
   const existingIndex = installQueue.findIndex(
     (job) => (job.id || job.appData?.id) === appData.id,
@@ -1917,6 +2173,7 @@ ipcMain.handle("enqueue-install", async (_, appData) => {
   enqueueInstall({
     id: appData.id,
     appData: appItem,
+    operation,
     virusAlertConfirmed: needsVirusConfirmation,
   });
   const queuePosition = installQueue.length + (isProcessingInstallQueue ? 2 : 1);
@@ -1933,7 +2190,13 @@ ipcMain.handle("enqueue-install", async (_, appData) => {
 
 ipcMain.handle("get-install-status", () => ({
   active: activeInstallId,
+  activeOperation: activeInstallOperation,
+  activeProgress: activeInstallProgress,
   queued: installQueue.map((job) => job.id || job.appData?.id).filter(Boolean),
+  queuedOperations: installQueue.map((job) => ({
+    id: job.id || job.appData?.id,
+    operation: job.operation || "install",
+  })).filter((job) => job.id),
 }));
 
 ipcMain.handle("install-program-by-id", async (_, id) => {
@@ -2067,6 +2330,23 @@ ipcMain.handle("open-main-view", () => {
 // -----------------------------
 ipcMain.handle("get-app-version", () => {
   return app.getVersion();
+});
+
+ipcMain.handle("get-release-notes-window-data", (event) => {
+  if (event.sender !== releaseNotesWindow?.webContents) {
+    throw new Error("La ventana solicitante no es la ventana de novedades.");
+  }
+  return currentReleaseNotes;
+});
+
+ipcMain.on("close-release-notes-window", (event) => {
+  if (
+    releaseNotesWindow &&
+    !releaseNotesWindow.isDestroyed() &&
+    event.sender === releaseNotesWindow.webContents
+  ) {
+    releaseNotesWindow.close();
+  }
 });
 
 // =====================================
@@ -2217,6 +2497,7 @@ if (!gotLock) {
       if (!mainWindow.isVisible()) mainWindow.show();
       if (mainWindow.isMinimized()) mainWindow.restore();
       mainWindow.focus();
+      if (hasNovedadesFlag(argv)) showReleaseNotesIfNeeded(true);
     }
     const url = argv.find((arg) => arg.startsWith("stormstore://"));
     if (url) handleProtocolUrl(url);
@@ -2288,6 +2569,11 @@ if (!gotLock) {
 
     applySettings(loadSettings());
     createWindow();
+    startupUpdateCheckPending = true;
+    autoUpdater.checkForUpdates().catch((err) => {
+      console.error("Error comprobando actualizaciones al iniciar:", err);
+      startupUpdateCheckPending = false;
+    });
     const url = process.argv.find((arg) => arg.startsWith("stormstore://"));
     if (url) handleProtocolUrl(url);
   });

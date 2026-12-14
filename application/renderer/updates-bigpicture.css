@@ -40,7 +40,8 @@ body.big-picture-mode .dashboard-layout {
 
 body.big-picture-mode .updates-container {
   max-width: 800px;
-  margin: auto; /* Center the content */
+  margin: auto;
+  /* Center the content */
   padding: 40px;
   display: flex;
   flex-direction: column;
@@ -91,7 +92,8 @@ body.big-picture-mode button.back-button.selected {
 }
 
 body.big-picture-mode #back-to-apps {
-  order: 99; /* Move back button to the end */
+  order: 99;
+  /* Move back button to the end */
 }
 
 /* Footer for prompts */

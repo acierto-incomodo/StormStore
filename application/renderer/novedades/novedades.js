@@ -81,10 +81,10 @@ function renderReleases(releases) {
       const title = release.name || release.tag_name || "Versión sin nombre";
       const publishedAt = release.published_at
         ? new Date(release.published_at).toLocaleDateString("es-ES", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
         : "Fecha no disponible";
       const body = renderReleaseBody(release.body || "No hay notas de lanzamiento disponibles.");
 

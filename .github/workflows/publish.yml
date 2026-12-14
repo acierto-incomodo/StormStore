@@ -42,7 +42,7 @@ jobs:
       - name: Upload Windows files
         uses: actions/upload-artifact@v4
         with:
-          name: MultiAI-Windows
+          name: StormStore-Windows
           path: application/dist/*
           if-no-files-found: error
 
@@ -67,7 +67,7 @@ jobs:
       - name: Download Windows builds
         uses: actions/download-artifact@v4
         with:
-          name: MultiAI-Windows
+          name: StormStore-Windows
           path: release/windows
 
       - name: Prepare release files

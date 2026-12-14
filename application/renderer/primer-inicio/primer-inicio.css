@@ -5,7 +5,8 @@ body {
   min-height: 100vh;
   background-color: var(--md-sys-color-background);
   color: var(--md-sys-color-on-surface);
-  overflow: hidden; /* Evita scrollbars si el contenido es más grande */
+  overflow: hidden;
+  /* Evita scrollbars si el contenido es más grande */
 }
 
 .first-launch-container {
@@ -74,8 +75,15 @@ body {
 }
 
 @keyframes fadeInSlide {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .step.active {
@@ -97,7 +105,11 @@ body {
   height: 32px;
 }
 
-.switch input { opacity: 0; width: 0; height: 0; }
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
 
 .slider {
   position: absolute;
@@ -121,12 +133,12 @@ body {
   border-radius: 50%;
 }
 
-input:checked + .slider {
+input:checked+.slider {
   background-color: var(--md-sys-color-primary);
   border-color: var(--md-sys-color-primary);
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
   transform: translateX(20px);
   background-color: var(--md-sys-color-on-primary);
   height: 24px;

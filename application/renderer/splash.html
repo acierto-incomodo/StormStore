@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciando StormStore</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: transparent;
+        color: #f2f3f5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        place-items: center;
+        overflow: hidden;
+        background: transparent;
+        -webkit-app-region: drag;
+      }
+
+      .splash {
+        display: flex;
+        width: 420px;
+        height: 236px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.18), transparent 58%),
+          #232428;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+      }
+
+      .logo {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 14px;
+        object-fit: contain;
+        filter: drop-shadow(0 5px 16px rgba(88, 101, 242, 0.28));
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+      }
+
+      p {
+        margin: 8px 0 20px;
+        color: #b5bac1;
+        font-size: 13px;
+      }
+
+      .loader {
+        width: 190px;
+        height: 4px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #3a3b42;
+      }
+
+      .loader::after {
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: #5865f2;
+        content: "";
+        animation: loading 1.15s ease-in-out infinite;
+      }
+
+      @keyframes loading {
+        from {
+          transform: translateX(-105%);
+        }
+        to {
+          transform: translateX(245%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loader::after {
+          animation-duration: 2.5s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="splash" role="status" aria-live="polite">
+      <img class="logo" src="../assets/app.ico" alt="" />
+      <h1>StormStore</h1>
+      <p>Comprobando actualizaciones...</p>
+      <div class="loader" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

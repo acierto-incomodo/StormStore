@@ -1,511 +1,479 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Actualizaciones - StormStore</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="updates-bigpicture.css" />
-    <link rel="icon" type="image/png" href="../assets/app.png" />
-  </head>
 
-  <body>
-    <aside class="sidebar">
-      <div class="sidebar-top">
-        <div class="brand-container">
-          <h2>StormStore</h2>
-          <p class="version" id="app-version"></p>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actualizaciones - StormStore</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="updates-bigpicture.css" />
+  <link rel="icon" type="image/png" href="../assets/app.png" />
+</head>
 
-        <button id="back-to-apps" class="back-button">
-          ← Volver a aplicaciones
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-container">
+        <h2>StormStore</h2>
+        <p class="version" id="app-version"></p>
+      </div>
+
+      <button id="back-to-apps" class="back-button">
+        ← Volver a aplicaciones
+      </button>
+
+      <ul id="categories"></ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <p class="studio">StormGamesStudios</p>
+
+      <div class="footer-icons">
+        <button id="open-updates">
+          <img src="../assets/icons/update.svg" alt="Actualizaciones" />
         </button>
+        <button id="open-program-updates" onclick="window.location.href='program-updates.html'" title="Descargas">
+          <img src="../assets/icons/download.svg" alt="Descargas" />
+        </button>
+        <button id="open-licenses">
+          <img src="../assets/icons/license.svg" alt="Licencias" />
+        </button>
+        <button id="open-info">
+          <img src="../assets/icons/info.svg" alt="Información" />
+        </button>
+        <button id="open-support" type="button" onclick="window.location.href='soporte/soporte.html'">
+          <img src="../assets/icons/letter-svgrepo-com.svg" alt="Soporte" />
+        </button>
+        <button id="open-news" type="button" onclick="window.location.href='./novedades/novedades.html'">
+          <img src="../assets/icons/notebook-minimalistic-svgrepo-com.svg" alt="Novedades" />
+        </button>
+      </div>
+    </div>
+  </aside>
 
-        <ul id="categories"></ul>
+  <main class="dashboard-layout">
+    <div class="main-header">
+      <h1>Actualizaciones</h1>
+      <div class="window-controls">
+        <button class="control-btn" id="open-big-picture" title="StormVortex">
+          <img src="../assets/icons/stormvortex.svg" alt="StormVortex" style="width: 20px; height: 20px" />
+        </button>
+        <button class="control-btn" id="open-settings-header" title="Ajustes">
+          <img src="../assets/icons/settings.svg" alt="Ajustes" style="width: 20px; height: 20px" />
+        </button>
+        <button class="control-btn" id="min-btn">─</button>
+        <button class="control-btn" id="max-btn">◻</button>
+        <button class="control-btn close" id="close-btn">✕</button>
+      </div>
+    </div>
+    <div class="updates-container updates-flex-layout">
+      <div class="update-section">
+        <h2>Versión actual</h2>
+        <p class="current-version" id="current-version">Cargando...</p>
       </div>
 
-      <div class="sidebar-footer">
-        <p class="studio">StormGamesStudios</p>
-
-        <div class="footer-icons">
-          <button id="open-updates">
-            <img src="../assets/icons/update.svg" alt="Actualizaciones" />
-          </button>
-          <button id="open-program-updates" onclick="window.location.href='program-updates.html'" title="Descargas">
-            <img src="../assets/icons/download.svg" alt="Descargas" />
-          </button>
-          <button id="open-licenses">
-            <img src="../assets/icons/license.svg" alt="Licencias" />
-          </button>
-          <button id="open-info">
-            <img src="../assets/icons/info.svg" alt="Información" />
-          </button>
-          <button
-            id="open-support"
-            type="button"
-            onclick="window.location.href='soporte/soporte.html'"
-          >
-            <img src="../assets/icons/letter-svgrepo-com.svg" alt="Soporte" />
-          </button>
-          <button id="open-news" type="button" onclick="window.location.href='./novedades/novedades.html'">
-            <img src="../assets/icons/notebook-minimalistic-svgrepo-com.svg" alt="Novedades" />
-          </button>
-        </div>
+      <div id="check-section" class="update-section animate-enter" style="animation-delay: 0.1s">
+        <h2>Buscar actualizaciones</h2>
+        <button id="check-updates-btn" class="md-btn md-btn-filled">
+          Buscar actualizaciones
+        </button>
+        <p id="check-status" class="status-message"></p>
       </div>
-    </aside>
 
-    <main class="dashboard-layout">
-      <div class="main-header">
-        <h1>Actualizaciones</h1>
-        <div class="window-controls">
-          <button class="control-btn" id="open-big-picture" title="StormVortex">
-            <img
-              src="../assets/icons/stormvortex.svg"
-              alt="StormVortex"
-              style="width: 20px; height: 20px"
-            />
-          </button>
-          <button class="control-btn" id="open-settings-header" title="Ajustes">
-            <img
-              src="../assets/icons/settings.svg"
-              alt="Ajustes"
-              style="width: 20px; height: 20px"
-            />
-          </button>
-          <button class="control-btn" id="min-btn">─</button>
-          <button class="control-btn" id="max-btn">◻</button>
-          <button class="control-btn close" id="close-btn">✕</button>
-        </div>
-      </div>
-      <div class="updates-container updates-flex-layout">
-        <div class="update-section">
-          <h2>Versión actual</h2>
-          <p class="current-version" id="current-version">Cargando...</p>
-        </div>
+      <div id="update-info-section" class="update-section animate-enter" style="display: none; animation-delay: 0.2s">
+        <h2>Actualización disponible</h2>
 
-        <div
-          id="check-section"
-          class="update-section animate-enter"
-          style="animation-delay: 0.1s"
-        >
-          <h2>Buscar actualizaciones</h2>
-          <button id="check-updates-btn" class="md-btn md-btn-filled">
-            Buscar actualizaciones
-          </button>
-          <p id="check-status" class="status-message"></p>
-        </div>
-
-        <div
-          id="update-info-section"
-          class="update-section animate-enter"
-          style="display: none; animation-delay: 0.2s"
-        >
-          <h2>Actualización disponible</h2>
-
-          <div class="version-grid">
-            <div class="v-col">
-              <span class="v-label">Actual</span>
-              <span class="v-val" id="old-version">-</span>
-            </div>
-            <div class="v-arrow">➜</div>
-            <div class="v-col">
-              <span class="v-label">Nueva</span>
-              <span class="v-val highlight" id="new-version">-</span>
-            </div>
+        <div class="version-grid">
+          <div class="v-col">
+            <span class="v-label">Actual</span>
+            <span class="v-val" id="old-version">-</span>
           </div>
-
-          <p
-            style="margin-top: 0; color: var(--md-sys-color-on-surface-variant)"
-          >
-            Lanzamiento:
-            <span
-              id="release-date"
-              style="color: var(--md-sys-color-on-surface)"
-              >-</span
-            >
-          </p>
-
-          <div id="release-notes" class="release-notes">-</div>
-
-          <div class="button-group">
-            <button id="download-btn" class="md-btn md-btn-filled">
-              Descargar actualización
-            </button>
-          </div>
-          <div id="download-progress" style="display: none; margin-top: 20px">
-            <p id="progress-text">Descargando...</p>
-            <div class="progress-bar">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
+          <div class="v-arrow">➜</div>
+          <div class="v-col">
+            <span class="v-label">Nueva</span>
+            <span class="v-val highlight" id="new-version">-</span>
           </div>
         </div>
 
-        <div
-          id="no-update-section"
-          class="update-section"
-          style="display: none"
-        >
-          <h2>Estás actualizado</h2>
-          <p>Ya tienes la versión más reciente de StormStore instalada.</p>
-        </div>
+        <p style="margin-top: 0; color: var(--md-sys-color-on-surface-variant)">
+          Lanzamiento:
+          <span id="release-date" style="color: var(--md-sys-color-on-surface)">-</span>
+        </p>
 
-        <div
-          id="update-ready-section"
-          class="update-section"
-          style="display: none"
-        >
-          <h2>Actualización lista para instalar</h2>
-          <p>La actualización ha sido descargada correctamente.</p>
-          <button id="install-btn" class="md-btn md-btn-filled">
-            Instalar y reiniciar ahora
+        <div id="release-notes" class="release-notes">-</div>
+
+        <div class="button-group">
+          <button id="download-btn" class="md-btn md-btn-filled">
+            Descargar actualización
           </button>
         </div>
-
-        <div id="error-section" class="update-section" style="display: none">
-          <h2>Error</h2>
-          <p id="error-message" class="error-message">-</p>
-          <button id="retry-btn" class="md-btn md-btn-tonal">Reintentar</button>
+        <div id="download-progress" style="display: none; margin-top: 20px">
+          <p id="progress-text">Descargando...</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
         </div>
       </div>
 
-      <footer id="bp-footer-prompts"></footer>
-    </main>
+      <div id="no-update-section" class="update-section" style="display: none">
+        <h2>Estás actualizado</h2>
+        <p>Ya tienes la versión más reciente de StormStore instalada.</p>
+      </div>
 
-    <script>
-      window.api.setDiscordActivity({
-        details: "Buscando actualizaciones",
-        state: "Sistema",
-      });
+      <div id="update-ready-section" class="update-section" style="display: none">
+        <h2>Actualización lista para instalar</h2>
+        <p>La actualización ha sido descargada correctamente.</p>
+        <button id="install-btn" class="md-btn md-btn-filled">
+          Instalar y reiniciar ahora
+        </button>
+      </div>
 
-      function playSound(soundFile) {
-        new Audio(`../assets/media/sounds/${soundFile}`).play();
+      <div id="error-section" class="update-section" style="display: none">
+        <h2>Error</h2>
+        <p id="error-message" class="error-message">-</p>
+        <button id="retry-btn" class="md-btn md-btn-tonal">Reintentar</button>
+      </div>
+    </div>
+
+    <footer id="bp-footer-prompts"></footer>
+  </main>
+
+  <script>
+    window.api.setDiscordActivity({
+      details: "Buscando actualizaciones",
+      state: "Sistema",
+    });
+
+    function playSound(soundFile) {
+      new Audio(`../assets/media/sounds/${soundFile}`).play();
+    }
+
+    function showToast(message, duration = 3000) {
+      let toast = document.getElementById("toast-notification");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast-notification";
+        toast.className = "toast-notification";
+        document.body.appendChild(toast);
       }
+      playSound("toast.mp3");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, duration);
+    }
 
-      function showToast(message, duration = 3000) {
-        let toast = document.getElementById("toast-notification");
-        if (!toast) {
-          toast = document.createElement("div");
-          toast.id = "toast-notification";
-          toast.className = "toast-notification";
-          document.body.appendChild(toast);
+    window.api.onShowToast((_event, message, duration) =>
+      showToast(message, duration),
+    );
+
+    // Esperar a que el DOM esté completamente cargado
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      const isBigPicture = params.get("source") === "bigpicture";
+
+      if (isBigPicture) {
+        document.body.classList.add("big-picture-mode");
+        document.getElementById("bp-footer-prompts").innerHTML =
+          "<span>(A)</span> Seleccionar &nbsp;&nbsp; <span>(B)</span> Volver";
+
+        // Mover el botón de volver al contenedor principal para que sea visible en Big Picture
+        const backBtn = document.getElementById("back-to-apps");
+        const container = document.querySelector(".updates-container");
+        if (backBtn && container) {
+          container.appendChild(backBtn);
         }
-        playSound("toast.mp3");
-        toast.textContent = message;
-        toast.classList.add("show");
-        setTimeout(() => {
-          toast.classList.remove("show");
-        }, duration);
-      }
 
-      window.api.onShowToast((_event, message, duration) =>
-        showToast(message, duration),
-      );
-
-      // Esperar a que el DOM esté completamente cargado
-      document.addEventListener("DOMContentLoaded", function () {
-        const params = new URLSearchParams(window.location.search);
-        const isBigPicture = params.get("source") === "bigpicture";
-
-        if (isBigPicture) {
-          document.body.classList.add("big-picture-mode");
-          document.getElementById("bp-footer-prompts").innerHTML =
-            "<span>(A)</span> Seleccionar &nbsp;&nbsp; <span>(B)</span> Volver";
-
-          // Mover el botón de volver al contenedor principal para que sea visible en Big Picture
-          const backBtn = document.getElementById("back-to-apps");
-          const container = document.querySelector(".updates-container");
-          if (backBtn && container) {
-            container.appendChild(backBtn);
+        // Soporte para teclado en Big Picture
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" || e.key === "Backspace") {
+            window.location.href =
+              "bigpicture.html?openMenu=true&fromSubpage=true";
+            return;
           }
 
-          // Soporte para teclado en Big Picture
-          document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" || e.key === "Backspace") {
-              window.location.href =
-                "bigpicture.html?openMenu=true&fromSubpage=true";
-              return;
-            }
+          const interactive = Array.from(
+            document.querySelectorAll("button, input"),
+          ).filter((el) => el.offsetParent !== null);
+          const current = document.activeElement;
+          let idx = interactive.indexOf(current);
 
-            const interactive = Array.from(
-              document.querySelectorAll("button, input"),
-            ).filter((el) => el.offsetParent !== null);
-            const current = document.activeElement;
-            let idx = interactive.indexOf(current);
+          if (idx === -1 && interactive.length > 0) idx = 0;
 
-            if (idx === -1 && interactive.length > 0) idx = 0;
-
-            if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-              const next = interactive[(idx + 1) % interactive.length];
-              next?.focus();
-              interactive.forEach((el) => el.classList.remove("selected"));
-              next?.classList.add("selected");
-            } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-              const prev =
-                interactive[
-                  (idx - 1 + interactive.length) % interactive.length
-                ];
-              prev?.focus();
-              interactive.forEach((el) => el.classList.remove("selected"));
-              prev?.classList.add("selected");
-            } else if (e.key === "Enter") {
-              current.click();
-            }
-          });
-        }
-
-        document.getElementById("open-updates")?.classList.add("active");
-
-        // Cargar versión actual
-        loadCurrentVersion();
-
-        // Volver a aplicaciones
-        const backBtn = document.getElementById("back-to-apps");
-        if (backBtn) {
-          backBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            if (isBigPicture) {
-              window.location.href =
-                "bigpicture.html?openMenu=true&fromSubpage=true";
-            } else {
-              window.location.href = "index.html";
-            }
-          });
-        } else {
-          console.error("No se encontró el botón back-to-apps");
-        }
-
-        // Footer links
-        document
-          .querySelectorAll(".footer-icons button[data-link]")
-          .forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const url = btn.getAttribute("data-link");
-              window.open(url);
-            });
-          });
-        document
-          .getElementById("open-updates")
-          ?.addEventListener("click", () => {
-            window.location.href = "updates.html";
-          });
-        document
-          .getElementById("open-big-picture")
-          ?.addEventListener("click", () => {
-            window.api.openBigPicture();
-          });
-        document
-          .getElementById("open-licenses")
-          ?.addEventListener("click", () => {
-            window.location.href = "licencias.html";
-          });
-        document.getElementById("open-info")?.addEventListener("click", () => {
-          window.location.href = "info.html";
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+            const next = interactive[(idx + 1) % interactive.length];
+            next?.focus();
+            interactive.forEach((el) => el.classList.remove("selected"));
+            next?.classList.add("selected");
+          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+            const prev =
+              interactive[
+              (idx - 1 + interactive.length) % interactive.length
+              ];
+            prev?.focus();
+            interactive.forEach((el) => el.classList.remove("selected"));
+            prev?.classList.add("selected");
+          } else if (e.key === "Enter") {
+            current.click();
+          }
         });
-        document
-          .getElementById("open-settings-header")
-          ?.addEventListener("click", () => {
-            window.location.href = "settings.html";
-          });
+      }
 
-        // Buscar actualizaciones
-        document
-          .getElementById("check-updates-btn")
-          .addEventListener("click", () => {
-            const statusEl = document.getElementById("check-status");
-            const checkBtn = document.getElementById("check-updates-btn");
-
-            statusEl.textContent = "Buscando actualizaciones...";
-            checkBtn.disabled = true;
-
-            // Ocultar los resultados anteriores para una UI más limpia
-            document.getElementById("update-info-section").style.display =
-              "none";
-            document.getElementById("no-update-section").style.display = "none";
-            document.getElementById("error-section").style.display = "none";
-
-            // Disparamos la comprobación. Los 'listeners' de eventos (onUpdateAvailable, etc.)
-            // se encargarán de mostrar el resultado correcto.
-            window.api.checkForUpdates();
-          });
-
-        // Descargar actualización
-        document
-          .getElementById("download-btn")
-          .addEventListener("click", async () => {
-            document.getElementById("download-progress").style.display =
-              "block";
-            document.getElementById("download-btn").disabled = true;
-
-            try {
-              await window.api.downloadUpdate();
-            } catch (err) {
-              showError(`Error descargando actualización: ${err.message}`);
-            }
-          });
-
-        // Instalar actualización
-        document.getElementById("install-btn").addEventListener("click", () => {
-          window.api.installUpdate();
-        });
-
-        // Reintentar
-        document.getElementById("retry-btn").addEventListener("click", () => {
-          document.getElementById("check-updates-btn").click();
-        });
-
-        // Escuchar eventos desde el main process
-        window.api.onUpdateAvailable((_, info) => {
-          resetCheckUI();
-          showUpdateAvailable(info);
-          showToast("Actualización disponible!");
-        });
-
-        window.api.onUpdateNotAvailable(() => {
-          showNoUpdate();
-          resetCheckUI();
-          showToast("No hay actualizaciones disponibles.");
-        });
-
-        window.api.onDownloadProgress((_, progressObj) => {
-          // Mostrar progreso automáticamente si la descarga ya ha comenzado (para auto-updates)
-          document.getElementById("download-progress").style.display = "block";
-          document.getElementById("download-btn").style.display = "none";
-
-          const percent = progressObj.percent.toFixed(1);
-          const transferred = (progressObj.transferred / 1024 / 1024).toFixed(
-            2,
-          );
-          const total = (progressObj.total / 1024 / 1024).toFixed(2);
-          const speed = (progressObj.bytesPerSecond / 1024 / 1024).toFixed(2);
-
-          document.getElementById("progress-fill").style.width = percent + "%";
-          document.getElementById("progress-text").textContent =
-            `Descargando: ${percent}% (${transferred} MB / ${total} MB) - ${speed} MB/s`;
-        });
-
-        window.api.onUpdateDownloaded(() => {
-          document.getElementById("download-progress").style.display = "none";
-          document.getElementById("update-info-section").style.display = "none";
-
-          showToast("Actualización descargada, se instalará pronto.");
-
-          const readySection = document.getElementById("update-ready-section");
-          readySection.style.display = "block";
-          readySection.querySelector("h2").textContent =
-            "Instalando actualización...";
-          readySection.querySelector("p").textContent =
-            "La aplicación se reiniciará automáticamente en unos segundos...";
-          document.getElementById("install-btn").style.display = "none";
-
-          setTimeout(() => {
-            window.api.installUpdate();
-          }, 3000);
-        });
-
-        window.api.onUpdateError((_, message) => {
-          resetCheckUI();
-          showError(`Error: ${message}`);
-          showToast(`Error de actualización: ${message}`);
-        });
-
-        // Controles de ventana
-        document
-          .getElementById("min-btn")
-          ?.addEventListener("click", () => window.api.minimizeWindow());
-        document
-          .getElementById("close-btn")
-          ?.addEventListener("click", () => window.api.closeWindow());
-
-        const maxBtn = document.getElementById("max-btn");
-        if (maxBtn) {
-          maxBtn.addEventListener("click", () => window.api.maximizeWindow());
-
-          window.api.isMaximized().then((isMax) => {
-            if (isMax) maxBtn.textContent = "❐";
-          });
-
-          window.api.onWindowMaximized(() => (maxBtn.textContent = "❐"));
-          window.api.onWindowRestored(() => (maxBtn.textContent = "◻"));
-        }
-      });
+      document.getElementById("open-updates")?.classList.add("active");
 
       // Cargar versión actual
-      async function loadCurrentVersion() {
-        const version = await window.api.getAppVersion();
-        document.getElementById("app-version").textContent = `v${version}`;
-        document.getElementById("current-version").textContent = `v${version}`;
+      loadCurrentVersion();
+
+      // Volver a aplicaciones
+      const backBtn = document.getElementById("back-to-apps");
+      if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (isBigPicture) {
+            window.location.href =
+              "bigpicture.html?openMenu=true&fromSubpage=true";
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      } else {
+        console.error("No se encontró el botón back-to-apps");
       }
 
-      function resetCheckUI() {
-        document.getElementById("check-status").textContent = "";
-        document.getElementById("check-updates-btn").disabled = false;
-      }
-
-      function showUpdateAvailable(info) {
-        const isBigPicture =
-          document.body.classList.contains("big-picture-mode");
-        // En modo normal, ocultar el botón de volver y los iconos del footer para forzar la actualización
-        if (!isBigPicture) {
-          const backBtn = document.getElementById("back-to-apps");
-          if (backBtn) backBtn.style.display = "none";
-          const footerIcons = document.querySelector(".footer-icons");
-          if (footerIcons) footerIcons.style.display = "none";
-        }
-
-        document.getElementById("check-section").style.display = "none";
-
-        document.getElementById("update-info-section").style.display = "flex";
-        document.getElementById("no-update-section").style.display = "none";
-        document.getElementById("error-section").style.display = "none";
-
-        document.getElementById("new-version").textContent =
-          info.version || "Desconocida";
-        const currentVersion = document
-          .getElementById("app-version")
-          .textContent.slice(1);
-        document.getElementById("old-version").textContent = currentVersion;
-
-        if (info.releaseDate) {
-          const date = new Date(info.releaseDate);
-          document.getElementById("release-date").textContent =
-            date.toLocaleDateString("es-ES");
-        }
-
-        document.getElementById("release-notes").innerHTML =
-          info.releaseNotes || "Sin descripción disponible";
-
-        // Abrir enlaces en el navegador externo
-        const links = document
-          .getElementById("release-notes")
-          .querySelectorAll("a");
-        links.forEach((link) => {
-          link.addEventListener("click", (e) => {
-            e.preventDefault();
-            window.open(link.href, "_blank");
+      // Footer links
+      document
+        .querySelectorAll(".footer-icons button[data-link]")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const url = btn.getAttribute("data-link");
+            window.open(url);
           });
         });
+      document
+        .getElementById("open-updates")
+        ?.addEventListener("click", () => {
+          window.location.href = "updates.html";
+        });
+      document
+        .getElementById("open-big-picture")
+        ?.addEventListener("click", () => {
+          window.api.openBigPicture();
+        });
+      document
+        .getElementById("open-licenses")
+        ?.addEventListener("click", () => {
+          window.location.href = "licencias.html";
+        });
+      document.getElementById("open-info")?.addEventListener("click", () => {
+        window.location.href = "info.html";
+      });
+      document
+        .getElementById("open-settings-header")
+        ?.addEventListener("click", () => {
+          window.location.href = "settings.html";
+        });
+
+      // Buscar actualizaciones
+      document
+        .getElementById("check-updates-btn")
+        .addEventListener("click", () => {
+          const statusEl = document.getElementById("check-status");
+          const checkBtn = document.getElementById("check-updates-btn");
+
+          statusEl.textContent = "Buscando actualizaciones...";
+          checkBtn.disabled = true;
+
+          // Ocultar los resultados anteriores para una UI más limpia
+          document.getElementById("update-info-section").style.display =
+            "none";
+          document.getElementById("no-update-section").style.display = "none";
+          document.getElementById("error-section").style.display = "none";
+
+          // Disparamos la comprobación. Los 'listeners' de eventos (onUpdateAvailable, etc.)
+          // se encargarán de mostrar el resultado correcto.
+          window.api.checkForUpdates();
+        });
+
+      // Descargar actualización
+      document
+        .getElementById("download-btn")
+        .addEventListener("click", async () => {
+          document.getElementById("download-progress").style.display =
+            "block";
+          document.getElementById("download-btn").disabled = true;
+
+          try {
+            await window.api.downloadUpdate();
+          } catch (err) {
+            showError(`Error descargando actualización: ${err.message}`);
+          }
+        });
+
+      // Instalar actualización
+      document.getElementById("install-btn").addEventListener("click", () => {
+        window.api.installUpdate();
+      });
+
+      // Reintentar
+      document.getElementById("retry-btn").addEventListener("click", () => {
+        document.getElementById("check-updates-btn").click();
+      });
+
+      // Escuchar eventos desde el main process
+      window.api.onUpdateAvailable((_, info) => {
+        resetCheckUI();
+        showUpdateAvailable(info);
+        showToast("Actualización disponible!");
+      });
+
+      window.api.onUpdateNotAvailable(() => {
+        showNoUpdate();
+        resetCheckUI();
+        showToast("No hay actualizaciones disponibles.");
+      });
+
+      window.api.onDownloadProgress((_, progressObj) => {
+        // Mostrar progreso automáticamente si la descarga ya ha comenzado (para auto-updates)
+        document.getElementById("download-progress").style.display = "block";
+        document.getElementById("download-btn").style.display = "none";
+
+        const percent = progressObj.percent.toFixed(1);
+        const transferred = (progressObj.transferred / 1024 / 1024).toFixed(
+          2,
+        );
+        const total = (progressObj.total / 1024 / 1024).toFixed(2);
+        const speed = (progressObj.bytesPerSecond / 1024 / 1024).toFixed(2);
+
+        document.getElementById("progress-fill").style.width = percent + "%";
+        document.getElementById("progress-text").textContent =
+          `Descargando: ${percent}% (${transferred} MB / ${total} MB) - ${speed} MB/s`;
+      });
+
+      window.api.onUpdateDownloaded(() => {
+        document.getElementById("download-progress").style.display = "none";
+        document.getElementById("update-info-section").style.display = "none";
+
+        showToast("Actualización descargada, se instalará pronto.");
+
+        const readySection = document.getElementById("update-ready-section");
+        readySection.style.display = "block";
+        readySection.querySelector("h2").textContent =
+          "Instalando actualización...";
+        readySection.querySelector("p").textContent =
+          "La aplicación se reiniciará automáticamente en unos segundos...";
+        document.getElementById("install-btn").style.display = "none";
+
+        setTimeout(() => {
+          window.api.installUpdate();
+        }, 3000);
+      });
+
+      window.api.onUpdateError((_, message) => {
+        resetCheckUI();
+        showError(`Error: ${message}`);
+        showToast(`Error de actualización: ${message}`);
+      });
+
+      // Controles de ventana
+      document
+        .getElementById("min-btn")
+        ?.addEventListener("click", () => window.api.minimizeWindow());
+      document
+        .getElementById("close-btn")
+        ?.addEventListener("click", () => window.api.closeWindow());
+
+      const maxBtn = document.getElementById("max-btn");
+      if (maxBtn) {
+        maxBtn.addEventListener("click", () => window.api.maximizeWindow());
+
+        window.api.isMaximized().then((isMax) => {
+          if (isMax) maxBtn.textContent = "❐";
+        });
+
+        window.api.onWindowMaximized(() => (maxBtn.textContent = "❐"));
+        window.api.onWindowRestored(() => (maxBtn.textContent = "◻"));
+      }
+    });
+
+    // Cargar versión actual
+    async function loadCurrentVersion() {
+      const version = await window.api.getAppVersion();
+      document.getElementById("app-version").textContent = `v${version}`;
+      document.getElementById("current-version").textContent = `v${version}`;
+    }
+
+    function resetCheckUI() {
+      document.getElementById("check-status").textContent = "";
+      document.getElementById("check-updates-btn").disabled = false;
+    }
+
+    function showUpdateAvailable(info) {
+      const isBigPicture =
+        document.body.classList.contains("big-picture-mode");
+      // En modo normal, ocultar el botón de volver y los iconos del footer para forzar la actualización
+      if (!isBigPicture) {
+        const backBtn = document.getElementById("back-to-apps");
+        if (backBtn) backBtn.style.display = "none";
+        const footerIcons = document.querySelector(".footer-icons");
+        if (footerIcons) footerIcons.style.display = "none";
       }
 
-      function showNoUpdate() {
-        document.getElementById("update-info-section").style.display = "none";
-        document.getElementById("no-update-section").style.display = "block";
-        document.getElementById("error-section").style.display = "none";
+      document.getElementById("check-section").style.display = "none";
+
+      document.getElementById("update-info-section").style.display = "flex";
+      document.getElementById("no-update-section").style.display = "none";
+      document.getElementById("error-section").style.display = "none";
+
+      document.getElementById("new-version").textContent =
+        info.version || "Desconocida";
+      const currentVersion = document
+        .getElementById("app-version")
+        .textContent.slice(1);
+      document.getElementById("old-version").textContent = currentVersion;
+
+      if (info.releaseDate) {
+        const date = new Date(info.releaseDate);
+        document.getElementById("release-date").textContent =
+          date.toLocaleDateString("es-ES");
       }
 
-      function showError(message) {
-        document.getElementById("update-info-section").style.display = "none";
-        document.getElementById("no-update-section").style.display = "none";
-        document.getElementById("error-section").style.display = "block";
-        document.getElementById("error-message").textContent = message;
-      }
-    </script>
-    <script>
-      // Cargar el script del gamepad solo si estamos en modo Big Picture
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("source") === "bigpicture") {
-        document.write('<script src="updates-gamepad.js"><\/script>');
-      }
-    </script>
-    <script src="gamepad-global.js"></script>
-  </body>
+      document.getElementById("release-notes").innerHTML =
+        info.releaseNotes || "Sin descripción disponible";
+
+      // Abrir enlaces en el navegador externo
+      const links = document
+        .getElementById("release-notes")
+        .querySelectorAll("a");
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.open(link.href, "_blank");
+        });
+      });
+    }
+
+    function showNoUpdate() {
+      document.getElementById("update-info-section").style.display = "none";
+      document.getElementById("no-update-section").style.display = "block";
+      document.getElementById("error-section").style.display = "none";
+    }
+
+    function showError(message) {
+      document.getElementById("update-info-section").style.display = "none";
+      document.getElementById("no-update-section").style.display = "none";
+      document.getElementById("error-section").style.display = "block";
+      document.getElementById("error-message").textContent = message;
+    }
+  </script>
+  <script>
+    // Cargar el script del gamepad solo si estamos en modo Big Picture
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("source") === "bigpicture") {
+      document.write('<script src="updates-gamepad.js"><\/script>');
+    }
+  </script>
+  <script src="gamepad-global.js"></script>
+</body>
+
 </html>
