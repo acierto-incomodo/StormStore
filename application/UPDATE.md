@@ -1,4 +1,4 @@
-# StormStore v3.1.4
+# StormStore v3.2.0
 
 
 ## Registro de cambios
@@ -42,4 +42,4 @@ Nuevos paquete NPM:
 
   
 
-**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.1.3...v3.1.4](https://github.com/acierto-incomodo/StormStore/compare/v3.1.3...v3.1.4)
+**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.1.3...v3.2.0](https://github.com/acierto-incomodo/StormStore/compare/v3.1.3...v3.2.0)
