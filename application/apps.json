@@ -1301,6 +1301,23 @@
     "verified": "false"
   },
   {
+    "id": "PUKEY_GODDESS_SHOT_TRICK",
+    "name": "PUKEY GODDESS SHOT TRICK",
+    "description": "PUKEY GODDESS SHOT TRICK es un juego de supervivencia y estrategia ambientado en un bar del Infierno, donde te enfrentas a Femme Soule, una diablesa enamorada de ti, en una especie de ruleta rusa de chupitos. En cada ronda debes elegir entre diferentes bebidas y utilizar cartas y habilidades especiales para alterar las reglas, intentando que ella se emborrache antes de que tú pierdas. Cuenta con varios finales y una estética anime con humor negro y terror psicológico.",
+    "category": "Juegos",
+    "icon": "../assets/apps/PUKEY_GODDESS_SHOT_TRICK.png",
+    "paths": [
+      "%appdata%/StormGamesStudios/NewGameDir/PUKEY GODDESS SHOT TRICK/game/Build/Build/PUKEY_GODDESS_SHOT_TRICK.exe"
+    ],
+    "download": "https://github.com/acierto-incomodo/PUKEY_GODDESS_SHOT_TRICK-Game/releases/latest/download/NoCompatibleToInstall.exe",
+    "uninstall": "%appdata%/StormGamesStudios/NewGameDir/PUKEY GODDESS SHOT TRICK/unins000.exe",
+    "steam": "no",
+    "wifi": "no",
+    "share-compatibility": "no",
+    "virus-alert": "none",
+    "verified": "false"
+  },
+  {
     "id": "pureya",
     "name": "Pureya",
     "description": "Pureya, creado por Alva Majo, es un juego arcade que combina muchos minijuegos en uno solo, donde cada pocos segundos cambia automáticamente a uno distinto, obligándote a adaptarte muy rápido. Todos los minijuegos tienen controles muy simples, pero se vuelven cada vez más difíciles con el tiempo. Mientras juegas consigues canicas que luego puedes usar para desbloquear nuevos minijuegos, música y contenido extra. No tiene historia, ya que se centra en la habilidad, los reflejos y la rapidez para reaccionar a cambios constantes.",
