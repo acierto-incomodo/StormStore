@@ -1,13 +1,12 @@
-# StormStore v3.2.1
+# StormStore v3.2.2
 
 
 ## Registro de cambios
 
 
-### Nuevo:
-Nuevo:
-- sqlite
-  
+### Cambios
+- El splash aparece antes que la ventana principal, comprueba actualizaciones y muestra el progreso de descarga y actualización.
+
 
 ----------
 
@@ -17,4 +16,4 @@ Nuevo:
 
   
 
-**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.2.0...v3.2.1](https://github.com/acierto-incomodo/StormStore/compare/v3.2.0...v3.2.1)
+**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.2.1...v3.2.2](https://github.com/acierto-incomodo/StormStore/compare/v3.2.1...v3.2.2)

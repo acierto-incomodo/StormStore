@@ -114,10 +114,12 @@ let releaseNotesShownThisSession = false;
 let currentReleaseNotes = null;
 let startupSplashWindow = null;
 let startupUpdateCheckPending = false;
+let startupUpdateFlow = false;
+let startupUpdateCheckStartedAt = 0;
+let startupUpdateCheckFinished = false;
+let showMainWindowAfterStartupCheck = null;
 
-function showStartupUpdateSplash() {
-  if (!mainWindow || mainWindow.isDestroyed() || startupSplashWindow) return;
-
+function createStartupSplash() {
   const splash = new BrowserWindow({
     width: 440,
     height: 260,
@@ -134,25 +136,24 @@ function showStartupUpdateSplash() {
     skipTaskbar: true,
     icon: path.join(__dirname, "assets/app.ico"),
     webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
     },
   });
   startupSplashWindow = splash;
 
-  const finish = () => {
-    if (!splash.isDestroyed()) splash.close();
-    if (startupSplashWindow === splash) startupSplashWindow = null;
-    if (!mainWindow || mainWindow.isDestroyed()) return;
-    if (!mainWindow.isVisible()) mainWindow.show();
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.focus();
-  };
-
-  splash.once("ready-to-show", () => {
-    if (!splash.isDestroyed()) {
-      splash.show();
-      setTimeout(finish, 650);
-    }
+  let resolveReadyToShow;
+  const readyToShow = new Promise((resolve) => {
+    resolveReadyToShow = resolve;
+    splash.once("ready-to-show", () => {
+      if (!splash.isDestroyed()) splash.show();
+      resolve();
+    });
+    splash.webContents.once("did-fail-load", (_event, code, description) => {
+      console.error("No se pudo cargar la pantalla de inicio:", description);
+      if (!splash.isDestroyed()) splash.destroy();
+      resolve();
+    });
   });
   splash.on("closed", () => {
     if (startupSplashWindow === splash) startupSplashWindow = null;
@@ -161,8 +162,28 @@ function showStartupUpdateSplash() {
     .loadFile(path.join(__dirname, "renderer/splash.html"))
     .catch((err) => {
       console.error("No se pudo cargar la pantalla de inicio:", err);
-      finish();
+      if (!splash.isDestroyed()) splash.destroy();
+      if (startupSplashWindow === splash) startupSplashWindow = null;
+      resolveReadyToShow();
     });
+  return readyToShow;
+}
+
+function finishStartupUpdateCheck() {
+  if (startupUpdateCheckFinished) return;
+  startupUpdateCheckFinished = true;
+  startupUpdateCheckPending = false;
+  startupUpdateFlow = false;
+
+  const minimumSplashDuration = 600;
+  const elapsed = Date.now() - startupUpdateCheckStartedAt;
+  setTimeout(() => {
+    if (startupSplashWindow && !startupSplashWindow.isDestroyed()) {
+      startupSplashWindow.close();
+    }
+    startupSplashWindow = null;
+    showMainWindowAfterStartupCheck?.();
+  }, Math.max(0, minimumSplashDuration - elapsed));
 }
 
 function updateRemoteSyncProgress() {
@@ -560,22 +581,38 @@ autoUpdater.on("checking-for-update", () => {
   if (mainWindow) {
     mainWindow.setProgressBar(2); // Indeterminate
   }
+  if (startupUpdateCheckPending && startupSplashWindow) {
+    startupSplashWindow.webContents.send("startup-update-status", {
+      status: "Comprobando actualizaciones...",
+    });
+  }
 });
 
 autoUpdater.on("update-available", (info) => {
   const isStartupUpdate = startupUpdateCheckPending;
   startupUpdateCheckPending = false;
   updateInfo = info;
-  if (isStartupUpdate) showStartupUpdateSplash();
+  if (isStartupUpdate) {
+    startupUpdateFlow = true;
+    if (startupSplashWindow && !startupSplashWindow.isDestroyed()) {
+      startupSplashWindow.webContents.send("update-available", info);
+    }
+    if (!autoUpdater.autoDownload) {
+      autoUpdater.downloadUpdate().catch((err) => {
+        console.error("Error descargando actualización al iniciar:", err);
+      });
+    }
+    return;
+  }
   if (mainWindow) {
     mainWindow.setProgressBar(-1);
-    if (!isStartupUpdate && !mainWindow.isVisible()) {
+    if (!mainWindow.isVisible()) {
       mainWindow.show();
     }
-    if (!isStartupUpdate && mainWindow.isMinimized()) {
+    if (mainWindow.isMinimized()) {
       mainWindow.restore();
     }
-    if (!isStartupUpdate) mainWindow.focus();
+    mainWindow.focus();
     // Forzar la redirección a la página de actualizaciones
     mainWindow.loadFile(path.join(__dirname, "renderer/updates.html"));
     // Una vez que la página se carga, le enviamos la información de la actualización
@@ -587,7 +624,7 @@ autoUpdater.on("update-available", (info) => {
 });
 
 autoUpdater.on("update-not-available", () => {
-  startupUpdateCheckPending = false;
+  if (startupUpdateCheckPending) finishStartupUpdateCheck();
   if (mainWindow) {
     mainWindow.setProgressBar(-1);
     mainWindow.webContents.send("update-not-available");
@@ -595,6 +632,9 @@ autoUpdater.on("update-not-available", () => {
 });
 
 autoUpdater.on("download-progress", (progressObj) => {
+  if (startupUpdateFlow && startupSplashWindow && !startupSplashWindow.isDestroyed()) {
+    startupSplashWindow.webContents.send("download-progress", progressObj);
+  }
   if (mainWindow) {
     mainWindow.setProgressBar(progressObj.percent / 100);
     mainWindow.webContents.send("download-progress", progressObj);
@@ -602,6 +642,13 @@ autoUpdater.on("download-progress", (progressObj) => {
 });
 
 autoUpdater.on("update-downloaded", () => {
+  if (startupUpdateFlow) {
+    if (startupSplashWindow && !startupSplashWindow.isDestroyed()) {
+      startupSplashWindow.webContents.send("update-downloaded");
+    }
+    setTimeout(() => autoUpdater.quitAndInstall(), 1200);
+    return;
+  }
   if (mainWindow) {
     mainWindow.setProgressBar(1, { mode: "normal" });
     setTimeout(() => {
@@ -613,7 +660,27 @@ autoUpdater.on("update-downloaded", () => {
 
 autoUpdater.on("error", (err) => {
   console.error("Error en autoUpdater:", err);
-  startupUpdateCheckPending = false;
+  if (startupUpdateCheckPending) {
+    finishStartupUpdateCheck();
+    return;
+  }
+  if (startupUpdateFlow) {
+    if (startupSplashWindow && !startupSplashWindow.isDestroyed()) {
+      startupSplashWindow.webContents.send("update-error", err.message);
+    }
+    setTimeout(() => {
+      startupUpdateFlow = false;
+      if (mainWindow && !mainWindow.isDestroyed() && updateInfo) {
+        mainWindow.loadFile(path.join(__dirname, "renderer/updates.html"));
+        mainWindow.webContents.once("did-finish-load", () => {
+          mainWindow.webContents.send("update-available", updateInfo);
+          mainWindow.webContents.send("update-error", err.message);
+        });
+      }
+      finishStartupUpdateCheck();
+    }, 1800);
+    return;
+  }
   if (mainWindow) {
     mainWindow.setProgressBar(1, { mode: "error" });
     mainWindow.flashFrame(true);
@@ -715,20 +782,35 @@ function createWindow() {
   win.loadFile(path.join(__dirname, targetFile));
 
   const startMaximized = settings.start_maximized !== false;
-  win.once("ready-to-show", () => {
+  let mainWindowReadyToShow = false;
+  showMainWindowAfterStartupCheck = () => {
+    if (
+      startupUpdateCheckPending ||
+      startupUpdateFlow ||
+      !mainWindowReadyToShow ||
+      win.isDestroyed() ||
+      (isSilentStart && !updateInfo)
+    ) {
+      return;
+    }
+
     if (startInBigPicture) {
       win.setFullScreen(true);
       win.show();
-    } else if (isSilentStart) {
+    } else {
+      if (startMaximized) win.maximize();
+      win.show();
+    }
+  };
+
+  win.once("ready-to-show", () => {
+    mainWindowReadyToShow = true;
+    if (isSilentStart && startupUpdateCheckPending) {
       // Si es inicio silencioso, no llamamos a win.show().
       // La ventana permanece oculta y solo el icono de la bandeja será visible.
       console.log("StormStore: Iniciando en modo silencioso (solo bandeja).");
-    } else if (startMaximized) {
-      win.maximize();
-      win.show();
-    } else {
-      win.show();
     }
+    showMainWindowAfterStartupCheck();
   });
   win.on("show", () => showReleaseNotesIfNeeded(openNewsOnStart));
 
@@ -2493,7 +2575,11 @@ if (!gotLock) {
   app.quit();
 } else {
   app.on("second-instance", (event, argv, workingDirectory) => {
-    if (mainWindow) {
+    if (startupUpdateCheckPending || startupUpdateFlow || startupSplashWindow) {
+      if (startupSplashWindow && !startupSplashWindow.isDestroyed()) {
+        startupSplashWindow.focus();
+      }
+    } else if (mainWindow) {
       if (!mainWindow.isVisible()) mainWindow.show();
       if (mainWindow.isMinimized()) mainWindow.restore();
       mainWindow.focus();
@@ -2506,6 +2592,8 @@ if (!gotLock) {
   app.whenReady().then(() => {
     // Forzar el tema oscuro para toda la aplicación
     nativeTheme.themeSource = "dark";
+    const startupSplashReady = createStartupSplash();
+    startupUpdateCheckPending = true;
 
     // Configurar tareas de la Jump List para Windows
     if (process.platform === "win32") {
@@ -2569,10 +2657,12 @@ if (!gotLock) {
 
     applySettings(loadSettings());
     createWindow();
-    startupUpdateCheckPending = true;
-    autoUpdater.checkForUpdates().catch((err) => {
-      console.error("Error comprobando actualizaciones al iniciar:", err);
-      startupUpdateCheckPending = false;
+    startupSplashReady.then(() => {
+      startupUpdateCheckStartedAt = Date.now();
+      autoUpdater.checkForUpdates().catch((err) => {
+        console.error("Error comprobando actualizaciones al iniciar:", err);
+        if (startupUpdateCheckPending) finishStartupUpdateCheck();
+      });
     });
     const url = process.argv.find((arg) => arg.startsWith("stormstore://"));
     if (url) handleProtocolUrl(url);

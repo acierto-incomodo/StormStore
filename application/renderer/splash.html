@@ -64,6 +64,7 @@
       }
 
       .loader {
+        position: relative;
         width: 190px;
         height: 4px;
         overflow: hidden;
@@ -71,14 +72,37 @@
         background: #3a3b42;
       }
 
-      .loader::after {
+      .loader::after,
+      .progress-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
         display: block;
         width: 42%;
         height: 100%;
         border-radius: inherit;
         background: #5865f2;
+      }
+
+      .loader::after {
         content: "";
         animation: loading 1.15s ease-in-out infinite;
+      }
+
+      .loader.downloading::after {
+        display: none;
+      }
+
+      .progress-fill {
+        width: 0;
+        transition: width 180ms ease-out;
+      }
+
+      .progress-details {
+        min-height: 16px;
+        margin: 8px 0 0;
+        color: #949ba4;
+        font-size: 11px;
       }
 
       @keyframes loading {
@@ -101,8 +125,48 @@
     <main class="splash" role="status" aria-live="polite">
       <img class="logo" src="../assets/app.ico" alt="" />
       <h1>StormStore</h1>
-      <p>Comprobando actualizaciones...</p>
-      <div class="loader" aria-hidden="true"></div>
+      <p id="status">Comprobando actualizaciones...</p>
+      <div id="progress-track" class="loader" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-details" class="progress-details"></p>
     </main>
+    <script>
+      const status = document.getElementById("status");
+      const progressTrack = document.getElementById("progress-track");
+      const progressFill = document.getElementById("progress-fill");
+      const progressDetails = document.getElementById("progress-details");
+
+      window.api.onStartupUpdateStatus((_event, update) => {
+        status.textContent = update.status;
+      });
+
+      window.api.onUpdateAvailable((_event, info) => {
+        status.textContent = `Descargando actualización ${info.version}...`;
+        progressTrack.classList.add("downloading");
+      });
+
+      window.api.onDownloadProgress((_event, progress) => {
+        const percent = Math.max(0, Math.min(100, progress.percent));
+        progressTrack.classList.add("downloading");
+        progressFill.style.width = `${percent}%`;
+        status.textContent = "Descargando actualización...";
+        progressDetails.textContent =
+          `${percent.toFixed(1)}% · ` +
+          `${(progress.transferred / 1024 / 1024).toFixed(1)} / ` +
+          `${(progress.total / 1024 / 1024).toFixed(1)} MB`;
+      });
+
+      window.api.onUpdateDownloaded(() => {
+        progressFill.style.width = "100%";
+        status.textContent = "Actualización lista. Reiniciando StormStore...";
+        progressDetails.textContent = "";
+      });
+
+      window.api.onUpdateError((_event, message) => {
+        status.textContent = "No se pudo completar la actualización";
+        progressDetails.textContent = message;
+      });
+    </script>
   </body>
 </html>

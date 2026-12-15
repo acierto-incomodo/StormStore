@@ -28,6 +28,8 @@ contextBridge.exposeInMainWorld("api", {
   downloadUpdate: () => ipcRenderer.invoke("download-update"),
   installUpdate: () => ipcRenderer.invoke("install-update"),
   onUpdateAvailable: (callback) => ipcRenderer.on("update-available", callback),
+  onStartupUpdateStatus: (callback) =>
+    ipcRenderer.on("startup-update-status", callback),
   onUpdateNotAvailable: (callback) =>
     ipcRenderer.on("update-not-available", callback),
   onDownloadProgress: (callback) =>
