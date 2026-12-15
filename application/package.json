@@ -1,6 +1,6 @@
 {
   "name": "stormstore",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "Tienda de aplicaciones de StormGamesStudios",
   "author": "StormGamesStudios",
   "main": "main.js",
