@@ -12,3 +12,4 @@ application/.env
 /application/setup/build/StormStore-Setup
 /application/setup/build
 *.spec
+/application/assets/apps-size

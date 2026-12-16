@@ -1,0 +1,22 @@
+{
+  // Auto update StormStore
+  "auto_updates": true,
+  // Start StormStore with Windows
+  "start_with_windows": false,
+  // Start StormStore minimized
+  "start_minimized": false,
+  // Start StormStore maximized
+  "start_maximized": true,
+  // Show StormStore on tray menu
+  "show_tray": false,
+  // Has completed the first configuration setup
+  "has_completed_first_launch": false,
+  // How works the first launch page: "always" (always shows on update), "on_settings_change" (show only when there are new settings, deleted settings or another changes) and "never" (it never shows)
+  "show_first_launch_page": "on_settings_change",
+  // Debug mode for StormStore
+  "debug_mode": false,
+  // Only sets the current version of StormStore locally
+  "last_seen_news_version": "",
+  // Show news window after StormStore updates
+  "show_last_seen_news_window": "true"
+}
