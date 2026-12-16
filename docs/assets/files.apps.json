@@ -1452,5 +1452,18 @@
     "checksumPath": "%appdata%/StormGamesStudios/NewGameDir/PUKEY GODDESS SHOT TRICK/game",
     "checksumUrl": "https://github.com/acierto-incomodo/PUKEY_GODDESS_SHOT_TRICK-Game/releases/latest/download/GameVersion.txt",
     "downloadUrl": "https://github.com/acierto-incomodo/PUKEY_GODDESS_SHOT_TRICK-Game/releases/latest/download/"
+  },
+  {
+    "id": "DiscordPhoenix",
+    "name": "Discord Phoenix",
+    "files": ["DiscordPhoenix.zip"],
+    "merge": false,
+    "mergedName": "DiscordPhoenix.zip",
+    "extractPath": "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/game/Build",
+    "executablePath": "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/game/Build/Build/DiscordDevelopment.exe",
+    "checksumFile": "DiscordPhoenixVersion.txt",
+    "checksumPath": "%appdata%/StormGamesStudios/NewGameDir/Bridge Constructor Portal/game",
+    "checksumUrl": "https://github.com/acierto-incomodo/GamePack1/releases/latest/download/DiscordPhoenixVersion.txt",
+    "downloadUrl": "https://github.com/acierto-incomodo/GamePack1/releases/latest/download/"
   }
 ]

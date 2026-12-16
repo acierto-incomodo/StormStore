@@ -338,6 +338,23 @@
     "verified": "false"
   },
   {
+    "id": "DiscordPhoenix",
+    "name": "Discord Phoenix",
+    "description": "Nueva alternativa oficial de Discord para Discord hecha en Rust.",
+    "category": "Redes Sociales",
+    "icon": "../assets/apps/DiscordPhoenix.png",
+    "paths": [
+      "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/game/Build/Build/DiscordDevelopment.exe"
+    ],
+    "download": "https://github.com/acierto-incomodo/GamePack1/releases/latest/download/NoCompatibleToInstall.exe",
+    "uninstall": "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/unins000.exe",
+    "steam": "no",
+    "wifi": "si",
+    "share-compatibility": "no",
+    "virus-alert": "none",
+    "verified": "false"
+  },
+  {
     "id": "doom",
     "name": "DOOM Classic",
     "description": "Juego de disparos en primera persona pionero donde controlas al “Doomguy” luchando contra hordas de demonios y monstruos en niveles llenos de acción rápida, armas potentes y enemigos agresivos.",

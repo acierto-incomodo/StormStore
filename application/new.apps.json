@@ -1,0 +1,47 @@
+[
+  {
+    "id": "prgoram-id",
+    "name": "Program Name",
+    "description": "Program Description",
+    "category": "Juegos",
+    "images": {
+        "icon": {
+            "256x256": "",
+            "512x512": "",
+            "1024x1024": "",
+            "2048z2048": "",
+            "4096x4096": ""
+        },
+        "banner": "",
+        "background": ""
+    },
+    "paths": {
+        "appRoute": "",
+        "executableRoute": "",
+        "versionRoute": "",
+        "uninstallRoute": ""
+    },
+    "files": {
+        "versionFile": "",
+        "executableFile": "",
+        "updaterFile": "",
+        "uninstallFile": ""
+    },
+    "download": {
+        "downloadUrl": "",
+        "versionFile": "",
+        "appFiles": {
+            "name": "",
+            "count": null
+        }
+    },
+    "settings": {
+        "steam": "no",
+        "wifi": "no",
+        "share-compatibility": "no",
+        "virus-alert": "none",
+        "verified": "false"
+    },
+    "extraInformation": ""
+  }
+]

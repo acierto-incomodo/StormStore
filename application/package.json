@@ -1,6 +1,6 @@
 {
   "name": "stormstore",
-  "version": "3.2.2",
+  "version": "3.2.3",
   "description": "Tienda de aplicaciones de StormGamesStudios",
   "author": "StormGamesStudios",
   "main": "main.js",
@@ -44,9 +44,7 @@
       "differentialPackage": true
     },
     "extraResources": [
-      "assets/extraFiles/7za.exe",
-      "assets/extraFiles/7za.dll",
-      "assets/extraFiles/7zxa.dll"
+      "assets/**/*"
     ],
     "files": [
       "package.json",
