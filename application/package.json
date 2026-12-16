@@ -44,7 +44,7 @@
       "differentialPackage": true
     },
     "extraResources": [
-      "assets/**/*"
+      "assets/extraFiles/**/*"
     ],
     "files": [
       "package.json",
