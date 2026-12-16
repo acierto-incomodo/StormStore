@@ -344,7 +344,7 @@
     "category": "Redes Sociales",
     "icon": "../assets/apps/DiscordPhoenix.png",
     "paths": [
-      "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/game/Build/Build/DiscordDevelopment.exe"
+      "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/game/Build/DiscordPhoenix/DiscordDevelopment.exe"
     ],
     "download": "https://github.com/acierto-incomodo/GamePack1/releases/latest/download/NoCompatibleToInstall.exe",
     "uninstall": "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/unins000.exe",
