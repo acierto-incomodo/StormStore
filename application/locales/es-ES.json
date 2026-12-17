@@ -1,0 +1,21 @@
+{
+    "app": {
+        "name": "StormStore",
+        "description": "Mi aplicación de escritorio"
+    },
+    "common": {
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "delete": "Eliminar",
+        "close": "Cerrar"
+    },
+    "settings": {
+        "title": "Configuración",
+        "language": "Idioma",
+        "theme": "Tema"
+    },
+    "home": {
+        "welcome": "¡Bienvenido!",
+        "description": "Bienvenido a StormStore."
+    }
+}

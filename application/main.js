@@ -64,6 +64,8 @@ const DEFAULT_SETTINGS = Object.freeze({
 const ENABLE_SETTINGS_PAGE = true;
 const ENABLE_FIRST_LAUNCH_PAGE = false;
 const ENABLE_RELEASE_NOTES = true;
+const SKIP_UPDATE_ARG = "--SkipUpdate";
+const shouldSkipStartupUpdateCheck = process.argv.includes(SKIP_UPDATE_ARG);
 
 function shouldShowErrorPage(targetUrl = "") {
   try {
@@ -2593,7 +2595,7 @@ if (!gotLock) {
     // Forzar el tema oscuro para toda la aplicación
     nativeTheme.themeSource = "dark";
     const startupSplashReady = createStartupSplash();
-    startupUpdateCheckPending = true;
+    startupUpdateCheckPending = !shouldSkipStartupUpdateCheck;
 
     // Configurar tareas de la Jump List para Windows
     if (process.platform === "win32") {
@@ -2659,6 +2661,10 @@ if (!gotLock) {
     createWindow();
     startupSplashReady.then(() => {
       startupUpdateCheckStartedAt = Date.now();
+      if (shouldSkipStartupUpdateCheck) {
+        finishStartupUpdateCheck();
+        return;
+      }
       autoUpdater.checkForUpdates().catch((err) => {
         console.error("Error comprobando actualizaciones al iniciar:", err);
         if (startupUpdateCheckPending) finishStartupUpdateCheck();

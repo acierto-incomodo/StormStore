@@ -13,3 +13,4 @@ application/.env
 /application/setup/build
 *.spec
 /application/assets/apps-size
+/application/assets/apps-size

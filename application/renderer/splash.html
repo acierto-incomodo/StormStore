@@ -31,6 +31,7 @@
         display: flex;
         width: 420px;
         height: 236px;
+        position: relative;
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -39,7 +40,7 @@
         background:
           radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.18), transparent 58%),
           #232428;
-        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0);
       }
 
       .logo {
@@ -105,6 +106,18 @@
         font-size: 11px;
       }
 
+      .version {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        margin: 0;
+        transform: translateX(-50%);
+        color: #949ba4;
+        font-size: 11px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
       @keyframes loading {
         from {
           transform: translateX(-105%);
@@ -130,12 +143,22 @@
         <div id="progress-fill" class="progress-fill"></div>
       </div>
       <p id="progress-details" class="progress-details"></p>
+      <p id="version" class="version"></p>
     </main>
     <script>
       const status = document.getElementById("status");
       const progressTrack = document.getElementById("progress-track");
       const progressFill = document.getElementById("progress-fill");
       const progressDetails = document.getElementById("progress-details");
+      const version = document.getElementById("version");
+
+      window.api.getAppVersion()
+        .then((appVersion) => {
+          version.textContent = `v${appVersion}`;
+        })
+        .catch(() => {
+          version.textContent = "";
+        });
 
       window.api.onStartupUpdateStatus((_event, update) => {
         status.textContent = update.status;

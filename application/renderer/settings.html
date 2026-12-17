@@ -254,6 +254,16 @@
         </button>
       </div>
 
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Test de velocidad</h3>
+          <p>Mide la velocidad de descarga, subida y latencia de tu conexión.</p>
+        </div>
+        <button id="open-speed-test-btn" class="md-btn md-btn-outlined" type="button">
+          Abrir test
+        </button>
+      </div>
+
       <div style="display: flex; gap: 12px; justify-content: flex-end; align-items: center; width: 100%;">
         <button id="open-system-info-btn" class="md-btn md-btn-outlined" type="button" style="display: none;">
           Información del sistema
@@ -461,6 +471,13 @@
       .addEventListener("click", (e) => {
         e.preventDefault();
         confirmNavigation("newDesign/index.html");
+      });
+
+    document
+      .getElementById("open-speed-test-btn")
+      .addEventListener("click", (e) => {
+        e.preventDefault();
+        confirmNavigation("test-velocidad/index.html");
       });
 
     document
