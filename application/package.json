@@ -1,6 +1,6 @@
 {
   "name": "stormstore",
-  "version": "3.2.4",
+  "version": "3.2.5",
   "description": "Tienda de aplicaciones de StormGamesStudios",
   "author": "StormGamesStudios",
   "main": "main.js",
@@ -81,7 +81,7 @@
     ]
   },
   "devDependencies": {
-    "electron": "^45.8.1",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
   },
   "dependencies": {
@@ -100,7 +100,7 @@
     "create-desktop-shortcuts": "^1.12.0",
     "crypto": "^1.0.1",
     "discord-rpc": "^4.0.1",
-    "electron-context-menu": "^4.1.2",
+    "electron-context-menu": "^5.1.0",
     "electron-dl": "^5.0.0",
     "electron-is-dev": "^3.0.1",
     "electron-log": "^5.4.4",
@@ -130,8 +130,8 @@
     "p-limit": "^7.3.3",
     "ping": "^1.0.0",
     "react-hotkeys-hook": "^5.4.0",
-    "react-resizable-panels": "^4.27.5",
-    "react-tooltip": "^6.0.13",
+    "react-resizable-panels": "^4.27.6",
+    "react-tooltip": "^6.0.14",
     "recharts": "^3.11.3",
     "regedit": "^5.1.4",
     "sanitize-html": "^2.19.0",
@@ -141,10 +141,10 @@
     "sonner": "^2.0.8",
     "sqlite-electron": "^3.9.12",
     "steam-path": "^1.0.2",
-    "systeminformation": "^6.0.2",
+    "systeminformation": "^6.1.1",
     "unzipper": "^0.12.5",
     "vaul": "^1.1.2",
-    "ws": "^8.23.3",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
   "allowScripts": {
