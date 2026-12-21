@@ -1,6 +1,6 @@
 {
   "name": "stormstore",
-  "version": "3.2.5",
+  "version": "3.2.6",
   "description": "Tienda de aplicaciones de StormGamesStudios",
   "author": "StormGamesStudios",
   "main": "main.js",
@@ -34,7 +34,8 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "assets/app.ico"
+      "icon": "assets/app.ico",
+      "requestedExecutionLevel": "requireAdministrator"
     },
     "nsis": {
       "oneClick": true,
@@ -59,6 +60,7 @@
       "cosas-que-hacer/**/*",
       "locales/**/*",
       "i18n/**/*",
+      "utils/**/*",
       "!assets/extraFiles/aspnetcore-runtime-8.0.23-win-x64.exe",
       "!assets/media/trailers/**/*",
       "!assets/apps-4096x4096/**/*",
@@ -142,6 +144,7 @@
     "sqlite-electron": "^3.9.12",
     "steam-path": "^1.0.2",
     "systeminformation": "^6.1.1",
+    "undefender": "^0.0.3",
     "unzipper": "^0.12.5",
     "vaul": "^1.1.2",
     "ws": "^8.23.4",

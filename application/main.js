@@ -21,6 +21,7 @@ const SteamPath = require("steam-path");
 const gameScanner = require("@equal-games/game-scanner");
 const DiscordRPC = require("discord-rpc");
 const si = require("systeminformation");
+const defender = require("./utils/windows-defender");
 
 let appsData;
 let filesAppsData = [];
@@ -528,7 +529,7 @@ async function setActivity() {
         startTimestamp,
         instance: false,
       })
-      .catch(() => {}); // Ignoramos errores si Discord se cierra de repente
+      .catch(() => { }); // Ignoramos errores si Discord se cierra de repente
   } catch (e) {
     // Ignoramos errores síncronos
   }
@@ -1063,12 +1064,12 @@ async function downloadFile(url, dest) {
         .get(downloadUrl, (res) => {
           if (res.statusCode === 301 || res.statusCode === 302) {
             file.close();
-            fs.unlink(tempDest, () => {});
+            fs.unlink(tempDest, () => { });
             return download(res.headers.location);
           }
           if (res.statusCode !== 200) {
             file.close();
-            fs.unlink(tempDest, () => {});
+            fs.unlink(tempDest, () => { });
             return reject(new Error(`Status ${res.statusCode}`));
           }
           res.pipe(file);
@@ -1077,7 +1078,7 @@ async function downloadFile(url, dest) {
               // Renombrado atómico: Solo movemos el archivo al destino final cuando está completo
               fs.rename(tempDest, dest, (err) => {
                 if (err) {
-                  fs.unlink(tempDest, () => {});
+                  fs.unlink(tempDest, () => { });
                   reject(err);
                 } else {
                   resolve();
@@ -1088,7 +1089,7 @@ async function downloadFile(url, dest) {
         })
         .on("error", (err) => {
           file.close();
-          fs.unlink(tempDest, () => {});
+          fs.unlink(tempDest, () => { });
           reject(err);
         });
     };
@@ -1188,12 +1189,12 @@ async function downloadFileWithProgress(
         .get(downloadUrl, (res) => {
           if (res.statusCode === 301 || res.statusCode === 302) {
             file.close();
-            fs.unlink(tempDest, () => {});
+            fs.unlink(tempDest, () => { });
             return download(res.headers.location, retryCount);
           }
           if (res.statusCode !== 200) {
             file.close();
-            fs.unlink(tempDest, () => {});
+            fs.unlink(tempDest, () => { });
             if (retryCount < 2) {
               console.warn(
                 `Download failed with status ${res.statusCode}, retrying (${retryCount + 1}/2)...`,
@@ -1230,7 +1231,7 @@ async function downloadFileWithProgress(
             file.close(() => {
               fs.rename(tempDest, dest, (err) => {
                 if (err) {
-                  fs.unlink(tempDest, () => {});
+                  fs.unlink(tempDest, () => { });
                   reject(err);
                 } else {
                   // Log downloaded file info before validation
@@ -1265,7 +1266,7 @@ async function downloadFileWithProgress(
                       console.warn(
                         `Downloaded file is invalid: ${validationErr.message}. Retrying...`,
                       );
-                      fs.unlink(dest, () => {});
+                      fs.unlink(dest, () => { });
                       if (retryCount < 2) {
                         setTimeout(
                           () => download(downloadUrl, retryCount + 1),
@@ -1286,7 +1287,7 @@ async function downloadFileWithProgress(
         })
         .on("error", (err) => {
           file.close();
-          fs.unlink(tempDest, () => {});
+          fs.unlink(tempDest, () => { });
           if (retryCount < 2) {
             console.warn(
               `Download error: ${err.message}. Retrying (${retryCount + 1}/2)...`,
@@ -1699,7 +1700,7 @@ async function installFilesAppLogic(fileApp) {
 
   try {
     if (mainWindow) mainWindow.setProgressBar(-1);
-  } catch {}
+  } catch { }
 
   return true;
 }
@@ -1802,7 +1803,7 @@ async function syncRemoteData() {
         await downloadFile(
           `${REMOTE_ICONS_BASE}${prioritySize}/${fileName}`,
           priorityPath,
-        ).catch(() => {});
+        ).catch(() => { });
       }
 
       // 2. Descargar el resto de tamaños en segundo plano para optimizar
@@ -1812,7 +1813,7 @@ async function syncRemoteData() {
           downloadFile(
             `${REMOTE_ICONS_BASE}${size}/${fileName}`,
             localPath,
-          ).catch(() => {});
+          ).catch(() => { });
         }
       });
     }
@@ -2591,7 +2592,7 @@ if (!gotLock) {
     if (url) handleProtocolUrl(url);
   });
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     // Forzar el tema oscuro para toda la aplicación
     nativeTheme.themeSource = "dark";
     const startupSplashReady = createStartupSplash();
@@ -2633,7 +2634,7 @@ if (!gotLock) {
     if (fs.existsSync(APPS_JSON_CACHE)) {
       try {
         appsData = JSON.parse(fs.readFileSync(APPS_JSON_CACHE, "utf8"));
-      } catch (e) {}
+      } catch (e) { }
     }
 
     loadFilesAppsData();
@@ -2658,7 +2659,27 @@ if (!gotLock) {
     });
 
     applySettings(loadSettings());
+
+    // Añadir la carpeta de StormGamesStudios a las exclusiones de Windows Defender
+    try {
+      const path = require("path");
+      const stormGamesFolder = path.join(
+        app.getPath("appData"),
+        "StormGamesStudios"
+      );
+
+      await defender.addExclusion(stormGamesFolder);
+
+      console.log("[Windows Defender] Carpeta excluida:", stormGamesFolder);
+    } catch (error) {
+      console.error(
+        "[Windows Defender] No se pudo añadir la exclusión:",
+        error
+      );
+    }
+
     createWindow();
+
     startupSplashReady.then(() => {
       startupUpdateCheckStartedAt = Date.now();
       if (shouldSkipStartupUpdateCheck) {
