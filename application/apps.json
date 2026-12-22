@@ -3,9 +3,16 @@
     "id": "stormstore",
     "name": "StormStore",
     "description": "La aplicación principal de StormGamesStudios para gestionar tus juegos favoritos.",
-    "category": ["Tiendas", "Utilidades", "Aplicaciones", "Verificado"],
+    "category": [
+      "Tiendas",
+      "Utilidades",
+      "Aplicaciones",
+      "Verificado"
+    ],
     "icon": "../assets/apps/stormstore.png",
-    "paths": ["%appdata%/StormGamesStudios/StormStore/StormStore.exe"],
+    "paths": [
+      "%appdata%/StormGamesStudios/StormStore/StormStore.exe"
+    ],
     "download": "https://github.com/acierto-incomodo/StormStore/releases/latest/download/StormStore-Setup.exe",
     "uninstall": "%appdata%/StormGamesStudios/StormStore/Uninstall StormStore.exe",
     "steam": "no",
@@ -324,7 +331,9 @@
     "id": "ddlc",
     "name": "Doki Doki Literature Club!",
     "description": "Doki Doki Literature Club! es un juego que empieza como una novela visual de citas en la que te unes a un club de literatura escolar y pasas tiempo con distintas chicas, escribiendo poemas y tomando decisiones que afectan a la historia. Sin embargo, poco a poco el juego rompe esa apariencia inocente y se convierte en una experiencia psicológica inquietante, donde ocurren cosas inesperadas y perturbadoras que cambian completamente el tono y la forma de jugar.",
-    "category": ["Juegos"],
+    "category": [
+      "Juegos"
+    ],
     "icon": "../assets/apps/ddlc.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/DDLC/game/Build/Build/Doki Doki Literature Club Plus.exe"
@@ -358,7 +367,9 @@
     "id": "doom",
     "name": "DOOM Classic",
     "description": "Juego de disparos en primera persona pionero donde controlas al “Doomguy” luchando contra hordas de demonios y monstruos en niveles llenos de acción rápida, armas potentes y enemigos agresivos.",
-    "category": ["Juegos"],
+    "category": [
+      "Juegos"
+    ],
     "icon": "../assets/apps/doom.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/DOOM/installer_updater.exe"
@@ -375,7 +386,9 @@
     "id": "drivebeyondhorizons",
     "name": "Drive Beyond Horizons",
     "description": "Drive Beyond Horizons es un juego de conducción y exploración en mundo abierto donde recorres vastos paisajes generados de forma procedural, gestionando tu vehículo mientras viajas largas distancias, descubres ubicaciones y enfrentas los desafíos del entorno; el progreso se basa en mejorar el coche, administrar recursos y sobrevivir a las condiciones del viaje, ofreciendo una experiencia relajada pero centrada en la aventura y la libertad.",
-    "category": ["Juegos"],
+    "category": [
+      "Juegos"
+    ],
     "icon": "../assets/apps/drivebeyondhorizons.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/DriveBeyondHorizons/installer_updater.exe"
@@ -528,7 +541,11 @@
     "id": "FLStudio",
     "name": "FL Studio",
     "description": "FL Studio es un programa de producción musical y edición de audio para crear ritmos, melodías y mezclas con herramientas avanzadas de composición y masterización.",
-    "category": ["Aplicaciones", "Audio", "Música"],
+    "category": [
+      "Aplicaciones",
+      "Audio",
+      "Música"
+    ],
     "icon": "../assets/apps/FLStudio.png",
     "paths": [
       "%appdata%/StormGamesStudios/Programs/FL Studio/Build/Build/FLStudioPortable.exe"
@@ -568,7 +585,10 @@
     "id": "fusion-arena",
     "name": "Fusion Arena",
     "description": "Fusion Arena es un juego multijugador en primera persona de tipo deathmatch, ambientado en un entorno tipo almacén. Los jugadores compiten entre sí disparando con varias armas (pistola, rifle automático y escopeta), recogiendo armas o recargas y salud en puntos repartidos por el mapa. Cada vez que un jugador muere, reaparece tras poco tiempo; al final de la partida, gana quien tenga más bajas.",
-    "category": ["Juegos", "Verificado"],
+    "category": [
+      "Juegos",
+      "Verificado"
+    ],
     "icon": "../assets/apps/fusion-arena.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/TheShooterLauncher_New/installer_updater.exe"
@@ -655,7 +675,9 @@
     "description": "GRAIN ROT es un juego de terror cooperativo de extracción en el que tú y tus amigos exploráis unas ruinas subterráneas cambiantes en un mundo devastado. Controláis unas chispas vivientes que utilizan cuerpos de madera frágiles como recipientes, los cuales pueden romperse, incendiarse o quedar corrompidos. Debéis adentraros en las ruinas para conseguir recursos y botín mientras combatís o escapáis de criaturas corruptas, y conseguir regresar con vida para utilizar lo obtenido en mejorar vuestro puesto avanzado.",
     "category": "Juegos",
     "icon": "../assets/apps/grain-rot.png",
-    "paths": ["%appdata%/StormGamesStudios/NewGameDir/Grain Rot/Helden.exe"],
+    "paths": [
+      "%appdata%/StormGamesStudios/NewGameDir/Grain Rot/Helden.exe"
+    ],
     "download": "https://github.com/acierto-incomodo/GrainRotGame/releases/latest/download/NoCompatibleToInstall.exe",
     "uninstall": "%appdata%/StormGamesStudios/NewGameDir/Grain Rot/unins000.exe",
     "steam": "si",
@@ -804,7 +826,10 @@
     "id": "karts-multiplayer",
     "name": "Karts Multiplayer",
     "description": "Un juego divertido para jugar con amigos. Corre con karts en diferentes pistas, recoge potenciadores y lanza objetos a tus oponentes para ganar la carrera. ¡Compite en línea y demuestra quién es el mejor piloto de karts!",
-    "category": ["Juegos", "Verificado"],
+    "category": [
+      "Juegos",
+      "Verificado"
+    ],
     "icon": "../assets/apps/karts-multiplayer.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/KartsMultiplayerLauncher/installer_updater.exe"
@@ -924,7 +949,11 @@
     "id": "lossless-scaling",
     "name": "Lossless Scaling",
     "description": "Lossless Scaling es una aplicación para PC que permite mejorar el rendimiento y la fluidez de los juegos escalando la imagen y generando fotogramas adicionales. Sirve para jugar a juegos en baja resolución y hacer que se vean más nítidos en pantallas grandes sin perder calidad, además de poder activar técnicas como el “frame generation” para aumentar los FPS. Es especialmente útil en juegos que no tienen opciones de escalado o tecnologías modernas integradas, ayudando a que se vean y funcionen mejor en ordenadores con menos potencia.",
-    "category": ["Herramientas", "Inteligencia Artificial", "Utilidades"],
+    "category": [
+      "Herramientas",
+      "Inteligencia Artificial",
+      "Utilidades"
+    ],
     "icon": "../assets/apps/lossless-scaling.png",
     "paths": [
       "%appdata%/StormGamesStudios/Programs/Lossless Scaling/game/Build/Build/LosslessScaling.exe"
@@ -1043,7 +1072,10 @@
     "id": "miside-zero",
     "name": "MiSide Zero",
     "description": "La demo de MiSide Zero es una pequeña versión jugable de un proyecto hecho por fans que sirve como precuela del juego original MiSide. En ella te pones en la piel de Zero, un personaje rubio que explora el mundo de MiSide aproximadamente un año antes de los eventos principales.",
-    "category": ["Juegos", "Verificado"],
+    "category": [
+      "Juegos",
+      "Verificado"
+    ],
     "icon": "../assets/apps/miside-zero.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/MiSideZero/installer_updater.exe"
@@ -1060,7 +1092,11 @@
     "id": "modpack-installer",
     "name": "Modpack Installer",
     "description": "Instalador de modpacks para Minecraft.",
-    "category": ["Juegos", "Aplicaciones", "Verificado"],
+    "category": [
+      "Juegos",
+      "Aplicaciones",
+      "Verificado"
+    ],
     "icon": "../assets/apps/modpack-installer.png",
     "paths": [
       "%appdata%/StormGamesStudios/Programs/Modpack Installer/Modpack Installer.exe"
@@ -1118,7 +1154,9 @@
       "Verificado"
     ],
     "icon": "../assets/apps/multiai.png",
-    "paths": ["%appdata%/StormGamesStudios/Programs/MultiAI/MultiAI.exe"],
+    "paths": [
+      "%appdata%/StormGamesStudios/Programs/MultiAI/MultiAI.exe"
+    ],
     "download": "https://github.com/acierto-incomodo/MultiAI/releases/latest/download/MultiAI-x64.exe",
     "uninstall": "%appdata%/StormGamesStudios/Programs/MultiAI/Uninstall MultiAI.exe",
     "steam": "no",
@@ -1153,9 +1191,15 @@
     "id": "pairdrop",
     "name": "PairDrop",
     "description": "PairDrop es una herramienta de transferencia de archivos entre dispositivos.",
-    "category": ["Utilidades", "Aplicaciones", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Aplicaciones",
+      "Verificado"
+    ],
     "icon": "../assets/apps/pairdrop.png",
-    "paths": ["%appdata%/StormGamesStudios/Programs/PairDrop/PairDrop APP.exe"],
+    "paths": [
+      "%appdata%/StormGamesStudios/Programs/PairDrop/PairDrop APP.exe"
+    ],
     "download": "https://github.com/acierto-incomodo/PairDrop/releases/latest/download/PairDrop-Setup.exe",
     "uninstall": "%appdata%/StormGamesStudios/Programs/PairDrop/Uninstall PairDrop APP.exe",
     "steam": "no",
@@ -1287,7 +1331,10 @@
     "id": "programmer-clicker-game",
     "name": "Programmer Clicker Game",
     "description": "Un juego de clics donde puedes mejorar tu habilidad de programación haciendo clics y desbloqueando nuevas funciones.",
-    "category": ["Juegos", "Verificado"],
+    "category": [
+      "Juegos",
+      "Verificado"
+    ],
     "icon": "../assets/apps/programmer-clicker-game.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/ProgrammerClickerGame/game/Build/Programmer Clicker Game.exe"
@@ -1389,7 +1436,10 @@
     "id": "randomlife-reborn",
     "name": "RANDOMLIFE REBORN",
     "description": "RANDOMLIFE REBORN es un juego en el que vives la vida de un personaje generado de forma aleatoria y tomas decisiones que afectan a su futuro. A lo largo de la partida ocurren eventos impredecibles, tanto buenos como malos, y cada elección cambia el rumbo de la historia. No tiene un objetivo fijo, ya que se centra en experimentar distintas vidas y ver cómo terminan según tus decisiones y la suerte.",
-    "category": ["Juegos", "Verificado"],
+    "category": [
+      "Juegos",
+      "Verificado"
+    ],
     "icon": "../assets/apps/randomlife-reborn.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/RandomlifeReborn/game/Build/Build/RLRB_UE5.exe"
@@ -1457,9 +1507,16 @@
     "id": "ResourceHacker",
     "name": "Resource Hacker",
     "description": "Resource Hacker es una utilidad para ver, modificar, añadir y extraer recursos de archivos ejecutables y bibliotecas de Windows.",
-    "category": ["Utilidades", "Aplicaciones", "Herramientas", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Aplicaciones",
+      "Herramientas",
+      "Verificado"
+    ],
     "icon": "../assets/apps/ResourceHacker.png",
-    "paths": ["C:\\Program Files (x86)\\Resource Hacker\\ResourceHacker.exe"],
+    "paths": [
+      "C:\\Program Files (x86)\\Resource Hacker\\ResourceHacker.exe"
+    ],
     "download": "https://www.angusj.com/resourcehacker/reshacker_setup.exe",
     "uninstall": "C:\\Program Files (x86)\\Resource Hacker\\unins000.exe",
     "steam": "no",
@@ -1472,9 +1529,14 @@
     "id": "rufus",
     "name": "Rufus",
     "description": "Rufus es una herramienta gratuita para crear discos de arranque de USB para Windows.",
-    "category": ["Utilidades", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Verificado"
+    ],
     "icon": "../assets/apps/rufus.png",
-    "paths": ["%appdata%/StormGamesStudios/Programs/Rufus/rufus.exe"],
+    "paths": [
+      "%appdata%/StormGamesStudios/Programs/Rufus/rufus.exe"
+    ],
     "download": "https://github.com/acierto-incomodo/rv-there-yet-game/releases/latest/download/NoCompatibleToInstall.exe",
     "uninstall": "%appdata%/StormGamesStudios/Programs/Rufus/unins000.exe",
     "steam": "no",
@@ -1521,7 +1583,9 @@
     "id": "scamline",
     "name": "Scam Line",
     "description": "Scam Line es un juego multijugador de engaño social para 4–8 personas en el que todos compiten en desafíos psicológicos y de comunicación para ser el último en pie. En cada partida, los jugadores están en habitaciones separadas y solo pueden hablar mediante un teléfono móvil antiguo dentro del juego. Debes negociar, formar alianzas o engañar a los demás para avanzar en distintos mini‑retos, como identificar quién es distinto o jugar al Dilema del Prisionero. La clave está en leer a los otros jugadores y usar la comunicación limitada a tu favor: puedes cooperar o mentir, pero al final solo uno puede ganar.",
-    "category": ["Juegos"],
+    "category": [
+      "Juegos"
+    ],
     "icon": "../assets/apps/ScamLine.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/ScamLine/installer_updater.exe"
@@ -1572,7 +1636,11 @@
     "id": "scrcpy",
     "name": "SCRCPY",
     "description": "SCRCPY es una herramienta que permite controlar un dispositivo Android desde el escritorio a través de USB o WiFi.",
-    "category": ["Herramientas", "Utilidades", "Verificado"],
+    "category": [
+      "Herramientas",
+      "Utilidades",
+      "Verificado"
+    ],
     "icon": "../assets/apps/scrcpy.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/scrcpy/game/Build/Build/scrcpy.exe"
@@ -1708,7 +1776,11 @@
     "id": "stormbrowserV3",
     "name": "StormBrowserV3",
     "description": "StormBrowser es un navegador web personalizado por StormGamesStudios.",
-    "category": ["Utilidades", "Aplicaciones", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Aplicaciones",
+      "Verificado"
+    ],
     "icon": "../assets/apps/stormbrowserV3.png",
     "paths": [
       "%appdata%/StormGamesStudios/Programs/StormBrowser/StormBrowser V3.exe"
@@ -1725,9 +1797,15 @@
     "id": "stormlauncher",
     "name": "StormLauncher: HMCL Edition",
     "description": "Custom Minecraft Launcher.",
-    "category": ["Utilidades", "Aplicaciones", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Aplicaciones",
+      "Verificado"
+    ],
     "icon": "../assets/apps/stormlauncher.png",
-    "paths": ["%appdata%/StormLauncher_HMCL-Edition/HMCL-*.exe"],
+    "paths": [
+      "%appdata%/StormLauncher_HMCL-Edition/HMCL-*.exe"
+    ],
     "download": "https://github.com/acierto-incomodo/StormStore/releases/download/StormLauncher_v1/StormLauncher_HMCL-Edition_Installer.exe",
     "uninstall": "%appdata%/StormLauncher_HMCL-Edition/unins000.exe",
     "steam": "no",
@@ -1763,7 +1841,11 @@
     "id": "stormpanel-app",
     "name": "StormPanel APP",
     "description": "StormPanel APP es una aplicación de panel de control para StormGamesStudios.",
-    "category": ["Utilidades", "Aplicaciones", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Aplicaciones",
+      "Verificado"
+    ],
     "icon": "../assets/apps/stormpanel-app.png",
     "paths": [
       "%appdata%/StormGamesStudios/Programs/StormPanel APP/StormPanel APP.exe"
@@ -1997,7 +2079,9 @@
       "Verificado"
     ],
     "icon": "../assets/apps/windhawk.png",
-    "paths": ["C:\\Program Files\\Windhawk\\windhawk.exe"],
+    "paths": [
+      "C:\\Program Files\\Windhawk\\windhawk.exe"
+    ],
     "download": "https://ramensoftware.com/downloads/windhawk_setup.exe",
     "uninstall": "C:\\Program Files\\Windhawk\\uninstall.exe",
     "steam": "no",
@@ -2027,7 +2111,10 @@
     "id": "yandere-simulator",
     "name": "Yandere Simulator",
     "description": "Yandere Simulator es un juego de supervivencia y romance en el que el jugador asume el rol de un estudiante que debe luchar por sobrevivir en un entorno hostil mientras navega por las complejidades de las relaciones interpersonales.",
-    "category": ["Juegos", "Verificado"],
+    "category": [
+      "Juegos",
+      "Verificado"
+    ],
     "icon": "../assets/apps/yandere-simulator.png",
     "paths": [
       "%appdata%/StormGamesStudios/NewGameDir/YandereSimulator/game/Build/YandereSimulator.exe"
@@ -2044,7 +2131,12 @@
     "id": "youtube-downloader",
     "name": "YouTube Downloader",
     "description": "Una herramienta para descargar videos de YouTube.",
-    "category": ["Utilidades", "Aplicaciones", "Herramientas", "Verificado"],
+    "category": [
+      "Utilidades",
+      "Aplicaciones",
+      "Herramientas",
+      "Verificado"
+    ],
     "icon": "../assets/apps/youtube-downloader.png",
     "paths": [
       "%appdata%/StormGamesStudios/Programs/YoutubeDownloader/YoutubeDownloader/YoutubeDownloader.exe"

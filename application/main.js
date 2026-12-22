@@ -22,6 +22,7 @@ const gameScanner = require("@equal-games/game-scanner");
 const DiscordRPC = require("discord-rpc");
 const si = require("systeminformation");
 const defender = require("./utils/windows-defender");
+const defenderCheck = require("./utils/windows-defender-comprobar");
 
 let appsData;
 let filesAppsData = [];
@@ -2660,21 +2661,39 @@ if (!gotLock) {
 
     applySettings(loadSettings());
 
-    // Añadir la carpeta de StormGamesStudios a las exclusiones de Windows Defender
+    // Comprobar la exclusión antes de solicitar permisos de administrador.
     try {
-      const path = require("path");
       const stormGamesFolder = path.join(
         app.getPath("appData"),
         "StormGamesStudios"
       );
 
-      await defender.addExclusion(stormGamesFolder);
+      const isExcluded =
+        await defenderCheck.isFolderExcluded(stormGamesFolder);
 
-      console.log("[Windows Defender] Carpeta excluida:", stormGamesFolder);
+      if (isExcluded) {
+        console.log(
+          "[Windows Defender] La carpeta ya está excluida:",
+          stormGamesFolder
+        );
+      } else {
+        console.log(
+          "[Windows Defender] La carpeta no está excluida. Se solicitarán permisos..."
+        );
+
+        await defender.addExclusion(stormGamesFolder);
+
+        console.log(
+          "[Windows Defender] Exclusión añadida correctamente:",
+          stormGamesFolder
+        );
+      }
     } catch (error) {
+      // Si el usuario cancela UAC o Defender rechaza el cambio,
+      // StormStore continúa iniciándose sin la exclusión.
       console.error(
-        "[Windows Defender] No se pudo añadir la exclusión:",
-        error
+        "[Windows Defender] No se pudo comprobar o añadir la exclusión:",
+        error.message || error
       );
     }
 

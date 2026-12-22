@@ -1,195 +1,199 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iniciando StormStore</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: transparent;
-        color: #f2f3f5;
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciando StormStore</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: transparent;
+      color: #f2f3f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      place-items: center;
+      overflow: hidden;
+      background: transparent;
+      -webkit-app-region: drag;
+    }
+
+    .splash {
+      display: flex;
+      width: 420px;
+      height: 236px;
+      position: relative;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.18), transparent 58%),
+        #232428;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0);
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 14px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 16px rgba(88, 101, 242, 0.28));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+    }
+
+    p {
+      margin: 8px 0 20px;
+      color: #b5bac1;
+      font-size: 13px;
+    }
+
+    .loader {
+      position: relative;
+      width: 190px;
+      height: 4px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #3a3b42;
+    }
+
+    .loader::after,
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 42%;
+      height: 100%;
+      border-radius: inherit;
+      background: #5865f2;
+    }
+
+    .loader::after {
+      content: "";
+      animation: loading 1.15s ease-in-out infinite;
+    }
+
+    .loader.downloading::after {
+      display: none;
+    }
+
+    .progress-fill {
+      width: 0;
+      transition: width 180ms ease-out;
+    }
+
+    .progress-details {
+      min-height: 16px;
+      margin: 8px 0 0;
+      color: #949ba4;
+      font-size: 11px;
+    }
+
+    .version {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      margin: 0;
+      transform: translateX(-50%);
+      color: #949ba4;
+      font-size: 11px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    @keyframes loading {
+      from {
+        transform: translateX(-105%);
       }
 
-      * {
-        box-sizing: border-box;
+      to {
+        transform: translateX(245%);
       }
+    }
 
-      body {
-        display: grid;
-        width: 100vw;
-        height: 100vh;
-        margin: 0;
-        place-items: center;
-        overflow: hidden;
-        background: transparent;
-        -webkit-app-region: drag;
-      }
-
-      .splash {
-        display: flex;
-        width: 420px;
-        height: 236px;
-        position: relative;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 18px;
-        background:
-          radial-gradient(ellipse at 50% 0%, rgba(88, 101, 242, 0.18), transparent 58%),
-          #232428;
-        box-shadow: 0 18px 55px rgba(0, 0, 0, 0);
-      }
-
-      .logo {
-        width: 64px;
-        height: 64px;
-        margin-bottom: 14px;
-        object-fit: contain;
-        filter: drop-shadow(0 5px 16px rgba(88, 101, 242, 0.28));
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 19px;
-        font-weight: 650;
-        letter-spacing: 0.2px;
-      }
-
-      p {
-        margin: 8px 0 20px;
-        color: #b5bac1;
-        font-size: 13px;
-      }
-
-      .loader {
-        position: relative;
-        width: 190px;
-        height: 4px;
-        overflow: hidden;
-        border-radius: 4px;
-        background: #3a3b42;
-      }
-
-      .loader::after,
-      .progress-fill {
-        position: absolute;
-        top: 0;
-        left: 0;
-        display: block;
-        width: 42%;
-        height: 100%;
-        border-radius: inherit;
-        background: #5865f2;
-      }
-
+    @media (prefers-reduced-motion: reduce) {
       .loader::after {
-        content: "";
-        animation: loading 1.15s ease-in-out infinite;
+        animation-duration: 2.5s;
       }
+    }
+  </style>
+</head>
 
-      .loader.downloading::after {
-        display: none;
-      }
+<body>
+  <main class="splash" role="status" aria-live="polite">
+    <img class="logo" src="../assets/app.ico" alt="" />
+    <h1>StormStore</h1>
+    <p id="status">Comprobando actualizaciones...</p>
+    <div id="progress-track" class="loader" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <p id="progress-details" class="progress-details"></p>
+    <p id="version" class="version"></p>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    const progressTrack = document.getElementById("progress-track");
+    const progressFill = document.getElementById("progress-fill");
+    const progressDetails = document.getElementById("progress-details");
+    const version = document.getElementById("version");
 
-      .progress-fill {
-        width: 0;
-        transition: width 180ms ease-out;
-      }
-
-      .progress-details {
-        min-height: 16px;
-        margin: 8px 0 0;
-        color: #949ba4;
-        font-size: 11px;
-      }
-
-      .version {
-        position: absolute;
-        bottom: 8px;
-        left: 50%;
-        margin: 0;
-        transform: translateX(-50%);
-        color: #949ba4;
-        font-size: 11px;
-        line-height: 1;
-        white-space: nowrap;
-      }
-
-      @keyframes loading {
-        from {
-          transform: translateX(-105%);
-        }
-        to {
-          transform: translateX(245%);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .loader::after {
-          animation-duration: 2.5s;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="splash" role="status" aria-live="polite">
-      <img class="logo" src="../assets/app.ico" alt="" />
-      <h1>StormStore</h1>
-      <p id="status">Comprobando actualizaciones...</p>
-      <div id="progress-track" class="loader" aria-hidden="true">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-      <p id="progress-details" class="progress-details"></p>
-      <p id="version" class="version"></p>
-    </main>
-    <script>
-      const status = document.getElementById("status");
-      const progressTrack = document.getElementById("progress-track");
-      const progressFill = document.getElementById("progress-fill");
-      const progressDetails = document.getElementById("progress-details");
-      const version = document.getElementById("version");
-
-      window.api.getAppVersion()
-        .then((appVersion) => {
-          version.textContent = `v${appVersion}`;
-        })
-        .catch(() => {
-          version.textContent = "";
-        });
-
-      window.api.onStartupUpdateStatus((_event, update) => {
-        status.textContent = update.status;
+    window.api.getAppVersion()
+      .then((appVersion) => {
+        version.textContent = `v${appVersion}`;
+      })
+      .catch(() => {
+        version.textContent = "";
       });
 
-      window.api.onUpdateAvailable((_event, info) => {
-        status.textContent = `Descargando actualización ${info.version}...`;
-        progressTrack.classList.add("downloading");
-      });
+    window.api.onStartupUpdateStatus((_event, update) => {
+      status.textContent = update.status;
+    });
 
-      window.api.onDownloadProgress((_event, progress) => {
-        const percent = Math.max(0, Math.min(100, progress.percent));
-        progressTrack.classList.add("downloading");
-        progressFill.style.width = `${percent}%`;
-        status.textContent = "Descargando actualización...";
-        progressDetails.textContent =
-          `${percent.toFixed(1)}% · ` +
-          `${(progress.transferred / 1024 / 1024).toFixed(1)} / ` +
-          `${(progress.total / 1024 / 1024).toFixed(1)} MB`;
-      });
+    window.api.onUpdateAvailable((_event, info) => {
+      status.textContent = `Descargando actualización ${info.version}...`;
+      progressTrack.classList.add("downloading");
+    });
 
-      window.api.onUpdateDownloaded(() => {
-        progressFill.style.width = "100%";
-        status.textContent = "Actualización lista. Reiniciando StormStore...";
-        progressDetails.textContent = "";
-      });
+    window.api.onDownloadProgress((_event, progress) => {
+      const percent = Math.max(0, Math.min(100, progress.percent));
+      progressTrack.classList.add("downloading");
+      progressFill.style.width = `${percent}%`;
+      status.textContent = "Descargando actualización...";
+      progressDetails.textContent =
+        `${percent.toFixed(1)}% · ` +
+        `${(progress.transferred / 1024 / 1024).toFixed(1)} / ` +
+        `${(progress.total / 1024 / 1024).toFixed(1)} MB`;
+    });
 
-      window.api.onUpdateError((_event, message) => {
-        status.textContent = "No se pudo completar la actualización";
-        progressDetails.textContent = message;
-      });
-    </script>
-  </body>
+    window.api.onUpdateDownloaded(() => {
+      progressFill.style.width = "100%";
+      status.textContent = "Actualización lista. Reiniciando StormStore...";
+      progressDetails.textContent = "";
+    });
+
+    window.api.onUpdateError((_event, message) => {
+      status.textContent = "No se pudo completar la actualización";
+      progressDetails.textContent = message;
+    });
+  </script>
+</body>
+
 </html>

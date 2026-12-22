@@ -2,7 +2,9 @@
   {
     "id": "a-bumpy-ride",
     "name": "A Bumpy Ride",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/A Bumpy Ride/game/Build",
@@ -15,7 +17,9 @@
   {
     "id": "ambidextro",
     "name": "Ambidextro",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Ambidextro/game/Build",
@@ -28,7 +32,10 @@
   {
     "id": "burglin-gnomes",
     "name": "Burglin’ Gnomes",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Burglin Gnomes/game/Build",
@@ -62,7 +69,9 @@
   {
     "id": "backseat-drivers",
     "name": "Backseat Drivers",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/BackseatDriversLauncher/game/Build",
@@ -75,7 +84,9 @@
   {
     "id": "balatro",
     "name": "Balatro",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/BalatroGame/game/Build",
@@ -88,7 +99,9 @@
   {
     "id": "buckshot_roulette",
     "name": "Buckshot Roulette",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/BuckshotRoulette/game/Build",
@@ -101,7 +114,11 @@
   {
     "id": "car-for-sale-simulator",
     "name": "Car For Sale Simulator 2023",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/CarForSaleSimulator/game/Build",
@@ -114,7 +131,9 @@
   {
     "id": "chained-in-the-backrooms",
     "name": "Chained in the Backrooms",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Chained in the Backrooms/game/Build",
@@ -127,7 +146,9 @@
   {
     "id": "content-warning",
     "name": "Content Warning",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ContentWarning/game/Build",
@@ -140,7 +161,11 @@
   {
     "id": "cuphead",
     "name": "Cuphead",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Cuphead/game/Build",
@@ -153,7 +178,9 @@
   {
     "id": "doom",
     "name": "DOOM Classic",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/DOOM/game/Build",
@@ -188,7 +215,11 @@
   {
     "id": "fastfood",
     "name": "Fast Food Simulator",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FastFoodGame/game/Build",
@@ -201,7 +232,9 @@
   {
     "id": "fnaf1",
     "name": "Five Nights at Freddy's 1",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FNAF1/game/Build",
@@ -214,7 +247,9 @@
   {
     "id": "fnaf2",
     "name": "Five Nights at Freddy's 2",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FNAF2/game/Build",
@@ -227,7 +262,9 @@
   {
     "id": "fnaf3",
     "name": "Five Nights at Freddy's 3",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FNAF3/game/Build",
@@ -240,7 +277,9 @@
   {
     "id": "fnaf4",
     "name": "Five Nights at Freddy's 4",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FNAF4/game/Build",
@@ -253,7 +292,9 @@
   {
     "id": "fnaf-into-the-pit",
     "name": "Five Nights at Freddy's: Into the Pit",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FNAF-Into-the-Pit/game/Build",
@@ -266,7 +307,9 @@
   {
     "id": "fnaf-sister-location",
     "name": "Five Nights at Freddy's: Sister Location",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/FNAF-Sister-Location/game/Build",
@@ -279,7 +322,9 @@
   {
     "id": "fnaf-with-los-pinguinos",
     "name": "Five Nights With Los Pinguinos",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Five-Nights-With-Los-Pinguinos/game/Build",
@@ -292,7 +337,9 @@
   {
     "id": "free-download-manager",
     "name": "Free Download Manager",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/Programs/FreeDownloadManager",
@@ -305,7 +352,9 @@
   {
     "id": "gamble-with-your-friends",
     "name": "Gamble With Your Friends",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Gamble With Your Friends/game/Build",
@@ -354,7 +403,9 @@
   {
     "id": "hollow-knight",
     "name": "Hollow Knight",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/HollowKnight/game/Build",
@@ -367,7 +418,10 @@
   {
     "id": "hollow-knight-silksong",
     "name": "Hollow Knight: Silksong",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/HollowKnightSilksong/game/Build",
@@ -380,7 +434,10 @@
   {
     "id": "human-fall-flat",
     "name": "Human: Fall Flat",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Human Fall Flat/game/Build",
@@ -393,7 +450,10 @@
   {
     "id": "hytale",
     "name": "Hytale",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/HytaleGame/game/Build",
@@ -406,7 +466,11 @@
   {
     "id": "iamfish",
     "name": "I Am Fish",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/IAmFish/game/Build",
@@ -419,7 +483,10 @@
   {
     "id": "iracing-arcade",
     "name": "iRacing Arcade",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/iRacing Arcade/game/Build",
@@ -432,7 +499,10 @@
   {
     "id": "kerbal-space-program",
     "name": "Kerbal Space Program",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/KerbalSpaceProgram/game/Build",
@@ -445,7 +515,10 @@
   {
     "id": "left4dead",
     "name": "Left 4 Dead",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/left4dead/game/Build",
@@ -458,7 +531,9 @@
   {
     "id": "lethal-company",
     "name": "Lethal Company",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/LethalCompany_Launcher/game/Build",
@@ -471,7 +546,9 @@
   {
     "id": "mage-arena",
     "name": "Mage Arena",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/MageArenaLauncher/game/Build",
@@ -484,7 +561,9 @@
   {
     "id": "majotori",
     "name": "Majotori",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Majotori/game/Build",
@@ -516,7 +595,10 @@
   {
     "id": "misery",
     "name": "MISERY",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/MISERY/game/Build",
@@ -529,7 +611,10 @@
   {
     "id": "miside",
     "name": "MiSide",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/MiSide/game/Build",
@@ -542,7 +627,9 @@
   {
     "id": "miside-zero",
     "name": "MiSide Zero",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/MiSideZero/game/Build",
@@ -555,7 +642,10 @@
   {
     "id": "motortown",
     "name": "Motor Town",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/MotorTown/game/Build",
@@ -568,7 +658,9 @@
   {
     "id": "mr-president",
     "name": "Mr.President!",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/MrPresident/game/Build",
@@ -581,7 +673,11 @@
   {
     "id": "mydockfinder",
     "name": "MyDockFinder",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/Customization/MyDockFinder/Build",
@@ -620,7 +716,10 @@
   {
     "id": "peak",
     "name": "PEAK",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/PEAK/game/Build",
@@ -633,7 +732,10 @@
   {
     "id": "peopleplayground",
     "name": "People Playground",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/PeoplePlaygroundGame/game/Build",
@@ -646,7 +748,9 @@
   {
     "id": "plague-inc-evolved",
     "name": "Plague Inc: Evolved",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Plague Inc Evolved/game/Build",
@@ -659,7 +763,9 @@
   {
     "id": "programmer-clicker-game",
     "name": "Programmer Clicker Game",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ProgrammerClickerGame/game/Build",
@@ -672,7 +778,11 @@
   {
     "id": "project-zomboid",
     "name": "Project Zomboid",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ProjectZomboid/game/Build",
@@ -685,7 +795,9 @@
   {
     "id": "pureya",
     "name": "Pureya",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Pureya/game/Build",
@@ -698,7 +810,9 @@
   {
     "id": "randomlife-reborn",
     "name": "RANDOMLIFE REBORN",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/RandomlifeReborn/game/Build",
@@ -711,7 +825,10 @@
   {
     "id": "repo",
     "name": "R.E.P.O. with Mods",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/repo-game/game/Build",
@@ -724,7 +841,9 @@
   {
     "id": "repo-no-mods",
     "name": "R.E.P.O. Latest (No Mods)",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/repo-game-no-mods/game/Build",
@@ -737,7 +856,9 @@
   {
     "id": "retro-rewind",
     "name": "Retro Rewind",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Retro Rewind/game/Build",
@@ -750,7 +871,9 @@
   {
     "id": "robobeat",
     "name": "ROBOBEAT",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ROBOBEAT/game/Build",
@@ -763,7 +886,9 @@
   {
     "id": "rufus",
     "name": "Rufus",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/Programs/Rufus",
@@ -776,7 +901,9 @@
   {
     "id": "rv-there-yet",
     "name": "RV There Yet?",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/RVThereYet/game/Build",
@@ -789,7 +916,9 @@
   {
     "id": "scamline",
     "name": "Scam Line",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ScamLine/game/Build",
@@ -802,7 +931,10 @@
   {
     "id": "schedule1",
     "name": "Schedule I",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ScheduleIGame/game/Build",
@@ -815,7 +947,9 @@
   {
     "id": "scrcpy",
     "name": "SCRCPY",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/scrcpy/game/Build",
@@ -828,7 +962,9 @@
   {
     "id": "shipped",
     "name": "Shipped",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Shipped/game/Build",
@@ -841,7 +977,9 @@
   {
     "id": "sideeffects",
     "name": "Side Effects",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/SideEffects/game/Build",
@@ -854,7 +992,10 @@
   {
     "id": "slime-rancher",
     "name": "Slime Rancher",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/SlimeRancher/game/Build",
@@ -867,7 +1008,10 @@
   {
     "id": "slime-rancher-2",
     "name": "Slime Rancher 2",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/SlimeRancher2/game/Build",
@@ -903,7 +1047,9 @@
   {
     "id": "spaceflight-simulator",
     "name": "Spaceflight Simulator",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/SpaceflightSimulator/game/Build",
@@ -916,7 +1062,9 @@
   {
     "id": "stardewvalley",
     "name": "Stardew Valley",
-    "files": ["Build.zip.001"],
+    "files": [
+      "Build.zip.001"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/StardewValley/game/Build",
@@ -929,7 +1077,10 @@
   {
     "id": "subnautica",
     "name": "Subnautica",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Subnautica/game/Build",
@@ -962,7 +1113,11 @@
   {
     "id": "theforest",
     "name": "The Forest",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/TheForestGame/game/Build",
@@ -975,7 +1130,10 @@
   {
     "id": "theplanetcrafter",
     "name": "The Planet Crafter",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ThePlanetCrafterGame/game/Build",
@@ -988,7 +1146,9 @@
   {
     "id": "theotown",
     "name": "TheoTown",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/TheoTown/game/Build",
@@ -1001,7 +1161,10 @@
   {
     "id": "ultrakill",
     "name": "ULTRAKILL",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/UltraKillGame/game/Build",
@@ -1014,7 +1177,9 @@
   {
     "id": "universe-sandbox",
     "name": "Universe Sandbox",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/UniverseSandbox/game/Build",
@@ -1027,7 +1192,9 @@
   {
     "id": "wallpaper-engine",
     "name": "Wallpaper Engine",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/Customization/WallpaperEngine/Build",
@@ -1040,7 +1207,9 @@
   {
     "id": "we-gotta-go",
     "name": "We Gotta Go",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/We Gotta Go/game/Build",
@@ -1053,7 +1222,9 @@
   {
     "id": "bridge-constructor-portal",
     "name": "Bridge Constructor Portal",
-    "files": ["BridgeConstructorPortal.zip"],
+    "files": [
+      "BridgeConstructorPortal.zip"
+    ],
     "merge": false,
     "mergedName": "BridgeConstructorPortal.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Bridge Constructor Portal/game/Build",
@@ -1066,7 +1237,9 @@
   {
     "id": "colony-survival",
     "name": "Colony Survival",
-    "files": ["ColonySurvival.zip"],
+    "files": [
+      "ColonySurvival.zip"
+    ],
     "merge": false,
     "mergedName": "ColonySurvival.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Colony Survival/game/Build",
@@ -1079,7 +1252,9 @@
   {
     "id": "cookie-clicker",
     "name": "Cookie Clicker",
-    "files": ["CookieClicker.zip"],
+    "files": [
+      "CookieClicker.zip"
+    ],
     "merge": false,
     "mergedName": "CookieClicker.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Cookie Clicker/game/Build",
@@ -1092,7 +1267,9 @@
   {
     "id": "geometry-dash",
     "name": "Geometry Dash",
-    "files": ["GeometryDash.zip"],
+    "files": [
+      "GeometryDash.zip"
+    ],
     "merge": false,
     "mergedName": "GeometryDash.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Geometry Dash/game/Build",
@@ -1105,7 +1282,9 @@
   {
     "id": "level-devil",
     "name": "Level Devil",
-    "files": ["LevelDevil.zip"],
+    "files": [
+      "LevelDevil.zip"
+    ],
     "merge": false,
     "mergedName": "LevelDevil.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Level Devil/game/Build",
@@ -1118,7 +1297,9 @@
   {
     "id": "lossless-scaling",
     "name": "Lossless Scaling",
-    "files": ["LosslessScaling.zip"],
+    "files": [
+      "LosslessScaling.zip"
+    ],
     "merge": false,
     "mergedName": "LosslessScaling.zip",
     "extractPath": "%appdata%/StormGamesStudios/Programs/Lossless Scaling/game/Build",
@@ -1131,7 +1312,9 @@
   {
     "id": "papers-please",
     "name": "Papers, Please",
-    "files": ["PapersPlease.zip"],
+    "files": [
+      "PapersPlease.zip"
+    ],
     "merge": false,
     "mergedName": "PapersPlease.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Papers Please/game/Build",
@@ -1144,7 +1327,9 @@
   {
     "id": "pc-tycoon-2",
     "name": "PC Tycoon 2",
-    "files": ["PCTycoon2.zip"],
+    "files": [
+      "PCTycoon2.zip"
+    ],
     "merge": false,
     "mergedName": "PCTycoon2.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/PC Tycoon 2/game/Build",
@@ -1157,7 +1342,9 @@
   {
     "id": "rimworld",
     "name": "RimWorld",
-    "files": ["Rimworld.zip"],
+    "files": [
+      "Rimworld.zip"
+    ],
     "merge": false,
     "mergedName": "Rimworld.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/RimWorld/game/Build",
@@ -1170,7 +1357,9 @@
   {
     "id": "sandbox",
     "name": "Sandbox",
-    "files": ["Sandbox.zip"],
+    "files": [
+      "Sandbox.zip"
+    ],
     "merge": false,
     "mergedName": "Sandbox.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Sandbox/game/Build",
@@ -1183,7 +1372,9 @@
   {
     "id": "the-baby-in-yellow",
     "name": "The Baby In Yellow",
-    "files": ["BuTheBabyInYellowild.zip"],
+    "files": [
+      "BuTheBabyInYellowild.zip"
+    ],
     "merge": false,
     "mergedName": "TheBabyInYellow",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/The Baby In Yellow/game/Build",
@@ -1196,7 +1387,9 @@
   {
     "id": "worldbox",
     "name": "WorldBox",
-    "files": ["Worldbox.zip"],
+    "files": [
+      "Worldbox.zip"
+    ],
     "merge": false,
     "mergedName": "Worldbox.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/WorldBox/game/Build",
@@ -1209,7 +1402,9 @@
   {
     "id": "yandere-simulator",
     "name": "Yandere Simulator",
-    "files": ["latest.zip"],
+    "files": [
+      "latest.zip"
+    ],
     "merge": false,
     "mergedName": "latest.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/YandereSimulator/game/Build",
@@ -1222,7 +1417,10 @@
   {
     "id": "zort",
     "name": "ZORT",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/ZortGame/game/Build",
@@ -1235,7 +1433,9 @@
   {
     "id": "ddlc",
     "name": "Doki Doki Literature Club!",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/DDLC/game/Build",
@@ -1248,7 +1448,9 @@
   {
     "id": "librarian-tidy-up-the-arcane-library",
     "name": "Librarian Tidy Up the Arcane Library",
-    "files": ["LibrarianTidyUpTheArcaneLibrary.zip"],
+    "files": [
+      "LibrarianTidyUpTheArcaneLibrary.zip"
+    ],
     "merge": false,
     "mergedName": "LibrarianTidyUpTheArcaneLibrary.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Librarian Tidy Up the Arcane Library/game/Build",
@@ -1261,7 +1463,10 @@
   {
     "id": "kill-it-with-fire",
     "name": "Kill It With Fire",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "KillItWithFire.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Kill It With Fire/game/Build",
@@ -1274,7 +1479,10 @@
   {
     "id": "portal",
     "name": "Portal",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Portal.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Portal/game/Build",
@@ -1287,7 +1495,9 @@
   {
     "id": "superhot",
     "name": "SUPERHOT",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/SUPERHOT/game/Build",
@@ -1300,7 +1510,9 @@
   {
     "id": "machine-party",
     "name": "Machine Party",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Machine Party/game/Build",
@@ -1313,7 +1525,10 @@
   {
     "id": "transformers-the-game",
     "name": "Transformers: The Game",
-    "files": ["Build.zip.001", "Build.zip.002"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Transformers The Game/game/Build",
@@ -1326,7 +1541,11 @@
   {
     "id": "grain-rot",
     "name": "Grain Rot",
-    "files": ["Build.zip.001", "Build.zip.002", "Build.zip.003"],
+    "files": [
+      "Build.zip.001",
+      "Build.zip.002",
+      "Build.zip.003"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Grain Rot/game/Build",
@@ -1339,7 +1558,10 @@
   {
     "id": "big-walk",
     "name": "Big Walk",
-    "files": ["Build2.zip.001", "Build2.zip.002"],
+    "files": [
+      "Build2.zip.001",
+      "Build2.zip.002"
+    ],
     "merge": true,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Big Walk/game/Build",
@@ -1352,7 +1574,9 @@
   {
     "id": "BOMBANANA",
     "name": "BOMBANANA!",
-    "files": ["BOMBANANA.zip"],
+    "files": [
+      "BOMBANANA.zip"
+    ],
     "merge": false,
     "mergedName": "BOMBANANA.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/BOMBANANA/game/Build",
@@ -1365,7 +1589,9 @@
   {
     "id": "How_to_Fish",
     "name": "How to Fish",
-    "files": ["How_to_Fish.zip"],
+    "files": [
+      "How_to_Fish.zip"
+    ],
     "merge": false,
     "mergedName": "How_to_Fish.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/How to Fish/game/Build",
@@ -1378,7 +1604,9 @@
   {
     "id": "ScarletSkips",
     "name": "Scarlet Skips",
-    "files": ["ScarletSkips.zip"],
+    "files": [
+      "ScarletSkips.zip"
+    ],
     "merge": false,
     "mergedName": "ScarletSkips.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Scarlet Skips/game/Build",
@@ -1391,7 +1619,9 @@
   {
     "id": "IronNest_HeavyTurretSimulator",
     "name": "Iron Nest - Heavy Turret Simulator",
-    "files": ["IronNest_HeavyTurretSimulator.zip"],
+    "files": [
+      "IronNest_HeavyTurretSimulator.zip"
+    ],
     "merge": false,
     "mergedName": "IronNest_HeavyTurretSimulator.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Iron Nest - Heavy Turret Simulator/game/Build",
@@ -1404,7 +1634,9 @@
   {
     "id": "BerryBuryBerry",
     "name": "Berry Bury Berry",
-    "files": ["BerryBerryBerry.zip"],
+    "files": [
+      "BerryBerryBerry.zip"
+    ],
     "merge": false,
     "mergedName": "BerryBerryBerry.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/Berry Bury Berry/game/Build",
@@ -1417,7 +1649,9 @@
   {
     "id": "FLStudio",
     "name": "FL Studio",
-    "files": ["FLStudio.zip"],
+    "files": [
+      "FLStudio.zip"
+    ],
     "merge": false,
     "mergedName": "FLStudio.zip",
     "extractPath": "%appdata%/StormGamesStudios/Programs/FL Studio/Build/Build",
@@ -1430,7 +1664,9 @@
   {
     "id": "CRACK",
     "name": "CRACK",
-    "files": ["CRACK.zip"],
+    "files": [
+      "CRACK.zip"
+    ],
     "merge": false,
     "mergedName": "CRACK.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/CRACK/game/Build",
@@ -1443,7 +1679,9 @@
   {
     "id": "PUKEY_GODDESS_SHOT_TRICK",
     "name": "PUKEY GODDESS SHOT TRICK",
-    "files": ["Build.zip"],
+    "files": [
+      "Build.zip"
+    ],
     "merge": false,
     "mergedName": "Build.zip",
     "extractPath": "%appdata%/StormGamesStudios/NewGameDir/PUKEY GODDESS SHOT TRICK/game/Build",
@@ -1456,7 +1694,9 @@
   {
     "id": "DiscordPhoenix",
     "name": "Discord Phoenix",
-    "files": ["DiscordPhoenix.zip"],
+    "files": [
+      "DiscordPhoenix.zip"
+    ],
     "merge": false,
     "mergedName": "DiscordPhoenix.zip",
     "extractPath": "%appdata%/StormGamesStudios/Programs/DiscordPhoenix/game/Build",

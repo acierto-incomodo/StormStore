@@ -1,137 +1,140 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Test de velocidad - StormStore</title>
-    <link rel="stylesheet" href="../style.css" />
-    <style>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de velocidad - StormStore</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .speed-test-container {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .speed-test-card {
+      padding: 28px;
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-corner-large);
+      text-align: center;
+    }
+
+    .speed-test-card h2 {
+      margin: 0 0 8px;
+      color: var(--md-sys-color-primary);
+    }
+
+    .speed-test-description,
+    #test-status {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    #test-status {
+      min-height: 24px;
+      margin: 24px 0;
+    }
+
+    .speed-test-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .speed-test-result {
+      padding: 20px 12px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: var(--md-sys-shape-corner-large);
+    }
+
+    .speed-test-result strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .speed-test-result span {
+      color: var(--md-sys-color-on-surface);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .speed-test-result small {
+      margin-left: 4px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    @media (max-width: 600px) {
       .speed-test-container {
-        width: min(900px, 100%);
-        margin: 0 auto;
-        padding: 32px 24px;
+        padding: 20px 12px;
       }
 
       .speed-test-card {
-        padding: 28px;
-        background: var(--md-sys-color-surface-container);
-        border-radius: var(--md-sys-shape-corner-large);
-        text-align: center;
+        padding: 20px 14px;
       }
+    }
+  </style>
+</head>
 
-      .speed-test-card h2 {
-        margin: 0 0 8px;
-        color: var(--md-sys-color-primary);
-      }
-
-      .speed-test-description,
-      #test-status {
-        color: var(--md-sys-color-on-surface-variant);
-      }
-
-      #test-status {
-        min-height: 24px;
-        margin: 24px 0;
-      }
-
-      .speed-test-results {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 16px;
-        margin: 28px 0;
-      }
-
-      .speed-test-result {
-        padding: 20px 12px;
-        background: var(--md-sys-color-surface-container-high);
-        border-radius: var(--md-sys-shape-corner-large);
-      }
-
-      .speed-test-result strong {
-        display: block;
-        margin-bottom: 8px;
-        color: var(--md-sys-color-on-surface-variant);
-        font-size: 14px;
-        font-weight: 500;
-      }
-
-      .speed-test-result span {
-        color: var(--md-sys-color-on-surface);
-        font-size: 28px;
-        font-weight: 700;
-      }
-
-      .speed-test-result small {
-        margin-left: 4px;
-        color: var(--md-sys-color-on-surface-variant);
-      }
-
-      @media (max-width: 600px) {
-        .speed-test-container {
-          padding: 20px 12px;
-        }
-
-        .speed-test-card {
-          padding: 20px 14px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <aside class="sidebar">
-      <div class="sidebar-top">
-        <div class="brand-container">
-          <h2>StormStore</h2>
-          <p class="version" id="app-version"></p>
-        </div>
-        <button id="back-btn" class="back-button" type="button">← Volver a ajustes</button>
-        <ul id="categories"></ul>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-container">
+        <h2>StormStore</h2>
+        <p class="version" id="app-version"></p>
       </div>
-      <div class="sidebar-footer">
-        <p class="studio">StormGamesStudios</p>
+      <button id="back-btn" class="back-button" type="button">← Volver a ajustes</button>
+      <ul id="categories"></ul>
+    </div>
+    <div class="sidebar-footer">
+      <p class="studio">StormGamesStudios</p>
+    </div>
+  </aside>
+
+  <main class="dashboard-layout">
+    <header class="main-header">
+      <h1>Test de velocidad</h1>
+      <div class="window-controls">
+        <button class="control-btn" id="min-btn" type="button">─</button>
+        <button class="control-btn" id="max-btn" type="button">◻</button>
+        <button class="control-btn close" id="close-btn" type="button">✕</button>
       </div>
-    </aside>
+    </header>
 
-    <main class="dashboard-layout">
-      <header class="main-header">
-        <h1>Test de velocidad</h1>
-        <div class="window-controls">
-          <button class="control-btn" id="min-btn" type="button">─</button>
-          <button class="control-btn" id="max-btn" type="button">◻</button>
-          <button class="control-btn close" id="close-btn" type="button">✕</button>
-        </div>
-      </header>
-
-      <section class="speed-test-container">
-        <div class="speed-test-card">
-          <h2>Comprueba tu conexión</h2>
-          <p class="speed-test-description">
-            La prueba mide tu conexión mediante la red de Cloudflare. El consumo de datos puede variar.
-          </p>
-          <p id="test-status" role="status" aria-live="polite">
-            Pulsa «Iniciar test» para comenzar.
-          </p>
-          <div class="speed-test-results" aria-live="polite">
-            <div class="speed-test-result">
-              <strong>Descarga</strong>
-              <span id="download-result">—</span><small>Mbps</small>
-            </div>
-            <div class="speed-test-result">
-              <strong>Subida</strong>
-              <span id="upload-result">—</span><small>Mbps</small>
-            </div>
-            <div class="speed-test-result">
-              <strong>Latencia</strong>
-              <span id="latency-result">—</span><small>ms</small>
-            </div>
+    <section class="speed-test-container">
+      <div class="speed-test-card">
+        <h2>Comprueba tu conexión</h2>
+        <p class="speed-test-description">
+          La prueba mide tu conexión mediante la red de Cloudflare. El consumo de datos puede variar.
+        </p>
+        <p id="test-status" role="status" aria-live="polite">
+          Pulsa «Iniciar test» para comenzar.
+        </p>
+        <div class="speed-test-results" aria-live="polite">
+          <div class="speed-test-result">
+            <strong>Descarga</strong>
+            <span id="download-result">—</span><small>Mbps</small>
           </div>
-          <button id="start-test-btn" class="md-btn md-btn-filled" type="button">
-            Iniciar test
-          </button>
+          <div class="speed-test-result">
+            <strong>Subida</strong>
+            <span id="upload-result">—</span><small>Mbps</small>
+          </div>
+          <div class="speed-test-result">
+            <strong>Latencia</strong>
+            <span id="latency-result">—</span><small>ms</small>
+          </div>
         </div>
-      </section>
-    </main>
+        <button id="start-test-btn" class="md-btn md-btn-filled" type="button">
+          Iniciar test
+        </button>
+      </div>
+    </section>
+  </main>
 
-    <script type="module" src="./test-velocidad.mjs"></script>
-  </body>
+  <script type="module" src="./test-velocidad.mjs"></script>
+</body>
+
 </html>

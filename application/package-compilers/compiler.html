@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compiler — Package Compilers</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <main class="app-shell">
         <a class="back-link" href="index.html">← Inicio</a>
@@ -40,10 +42,12 @@
                     </label>
                     <label class="field full-width">
                         <span>Descripción <span class="required-mark">*</span></span>
-                        <textarea id="app-description" rows="4" placeholder="Describe la aplicación..." required></textarea>
+                        <textarea id="app-description" rows="4" placeholder="Describe la aplicación..."
+                            required></textarea>
                     </label>
                     <fieldset class="field full-width category-field">
-                        <legend>Categorías <span class="required-mark">*</span> <small>Selecciona una o varias</small></legend>
+                        <legend>Categorías <span class="required-mark">*</span> <small>Selecciona una o varias</small>
+                        </legend>
                         <div id="categories" class="category-list"></div>
                     </fieldset>
                     <label class="field full-width">
@@ -86,20 +90,31 @@
                     </label>
                     <label class="field full-width">
                         <span>Desinstalador</span>
-                        <input id="app-uninstall" type="text" placeholder="Por defecto: carpeta del primer ejecutable\unins000.exe">
-                        <small>Si se deja vacío, se usará la carpeta del primer ejecutable con el nombre unins000.exe.</small>
+                        <input id="app-uninstall" type="text"
+                            placeholder="Por defecto: carpeta del primer ejecutable\unins000.exe">
+                        <small>Si se deja vacío, se usará la carpeta del primer ejecutable con el nombre
+                            unins000.exe.</small>
                     </label>
                     <label class="field">
                         <span>Steam</span>
-                        <select id="app-steam"><option value="no">No</option><option value="si">Sí</option></select>
+                        <select id="app-steam">
+                            <option value="no">No</option>
+                            <option value="si">Sí</option>
+                        </select>
                     </label>
                     <label class="field">
                         <span>Wi-Fi</span>
-                        <select id="app-wifi"><option value="no">No</option><option value="si">Sí</option></select>
+                        <select id="app-wifi">
+                            <option value="no">No</option>
+                            <option value="si">Sí</option>
+                        </select>
                     </label>
                     <label class="field">
                         <span>Alerta de virus</span>
-                        <select id="app-virus"><option value="none">Ninguna</option><option value="alert">Alerta</option></select>
+                        <select id="app-virus">
+                            <option value="none">Ninguna</option>
+                            <option value="alert">Alerta</option>
+                        </select>
                     </label>
                     <label class="field">
                         <span>Share compatibility</span>
@@ -123,4 +138,5 @@
     </main>
     <script src="renderer.js"></script>
 </body>
+
 </html>

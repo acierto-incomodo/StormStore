@@ -4,3 +4,4 @@ Hecho - 1) Agregar pagina de cambios de las actualizaciones una vez y que sea au
 Hecho - 4) Pantalla de novedades.
 A medias - 5) Discord Rich Presence.
 Hecho - 6) Instalaciones multiples.
+7) Hacer que solo pida privilegios de administrador si no esta agregado en la lista del Miscrosoft Windows Defender.
